@@ -1,0 +1,291 @@
+<title>The Rendered Universe, for young readers</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --ink: #1b1e26; --muted: #5b6270;
+    --accent: #2a5fc4; --warm: #b0521e; --rule: #d9dce2; --figbg: #0e0e12;
+    --code: #eceef2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101116; --surface: #16171d; --ink: #e4e3db; --muted: #99a0ac;
+      --accent: #5b96e8; --warm: #e0824f; --rule: #2a2c35; --figbg: #0e0e12;
+      --code: #1d1f27;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101116; --surface: #16171d; --ink: #e4e3db; --muted: #99a0ac;
+    --accent: #5b96e8; --warm: #e0824f; --rule: #2a2c35; --figbg: #0e0e12;
+    --code: #1d1f27;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    font-size: 18px; line-height: 1.7;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.6rem; margin-bottom: 2.2rem; }
+  .eyebrow { font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    color: var(--accent); margin: 0 0 0.9rem; }
+  h1 { font-size: 2.35rem; line-height: 1.15; margin: 0 0 0.7rem; text-wrap: balance; font-weight: 700; }
+  .byline { color: var(--muted); font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.9rem; margin: 0; }
+  h2 { font-size: 1.42rem; margin: 2.8rem 0 0.8rem; line-height: 1.25; text-wrap: balance; }
+  h2 .n { color: var(--accent); font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    font-weight: 600; font-size: 0.85em; margin-right: 0.55rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+  .abstract { border: 1px solid var(--rule); background: var(--surface);
+    padding: 1.3rem 1.5rem; margin: 0 0 1rem; }
+  .abstract .lbl, .word .lbl { font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.13em; font-size: 0.7rem;
+    color: var(--muted); display: block; margin-bottom: 0.6rem; }
+  .abstract p { margin: 0; }
+  .word { border: 1px solid var(--rule); background: var(--surface);
+    padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .word p { margin: 0 0 0.6rem; }
+  .word p:last-child { margin: 0; }
+  .rules { margin-left: 1.4rem; }
+  figure { margin: 1.6rem 0; }
+  figure .frame { background: var(--figbg); border: 1px solid var(--rule);
+    padding: 0.6rem; text-align: center; overflow-x: auto; }
+  figure img { max-width: 100%; height: auto; display: inline-block; }
+  figcaption { font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.86rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.5; }
+  figcaption b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.92rem; }
+  th { font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); text-align: left; font-weight: 600;
+    border-bottom: 1px solid var(--ink); padding: 0.35rem 0.7rem 0.35rem 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 0.42rem 0.7rem 0.42rem 0;
+    vertical-align: top; }
+  .tablebox { overflow-x: auto; }
+  .honest { border-left: 3px solid var(--warm); padding: 0.15rem 0 0.15rem 1.1rem;
+    margin: 1.3rem 0; }
+  .honest p { margin: 0 0 0.5rem; }
+  .honest .lbl { font-family: "Avenir Next", Seravek, "Segoe UI", system-ui, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.68rem;
+    color: var(--warm); display: block; margin-bottom: 0.25rem; font-weight: 600; }
+  pre { background: var(--code); padding: 0.8rem 1rem; overflow-x: auto; border-radius: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.82em; line-height: 1.5; }
+  footer { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.4rem;
+    color: var(--muted); font-size: 0.88rem; }
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Explained for young readers · August 2026</p>
+  <h1>The Rendered Universe</h1>
+  <p class="byline">Joe Leaver, with Claude (Anthropic) &nbsp;·&nbsp; a version of the research report for readers around age ten and up</p>
+</header>
+
+<div class="abstract">
+<span class="lbl">Before you start</span>
+<p>This is a science report about a big idea: that the universe we see might be a <em>picture</em>, drawn by something we cannot see. The grown-up version of this report is long and full of math. This version tells the same story with the math taken out and every new idea explained when it comes up. Nothing in it is proven. What the report shows is that the idea can be built as a computer program, tested, and compared with the real sky — and that so far it has not broken. When we are guessing, we say so.</p>
+</div>
+
+<h2><span class="n">1</span>The big idea: a universe that is a picture</h2>
+<p>Think about a video game. On the screen you see a world: hills, characters, a sky, sunlight. But the screen is not where the game really happens. The game happens inside the computer's memory, as a long list of numbers, plus a rule that changes those numbers many times every second. A separate part of the program, called the <b>renderer</b>, takes the numbers and draws the picture. It decides which number gets drawn where.</p>
+<p>Here is the important part. The picture does not have to be arranged like the list of numbers. Two trees drawn on opposite sides of the screen might be stored right next to each other in memory. In some games, when you walk off the left edge of the map you appear on the right edge: on the screen those edges look far apart, but in memory they are neighbors. The screen is a picture of the numbers, and a picture can rearrange things.</p>
+<p>The idea in this report is that our universe is like the screen, not like the list of numbers. Atoms, light, planets, people, and even space itself would all be the picture. Underneath, doing the real work, is something like a program that we cannot see directly. We call that hidden program the <b>engine</b>.</p>
+<div class="word"><span class="lbl">Is this the same as "we live in a simulation"?</span>
+<p>No, and the difference matters. The simulation idea says the universe <em>is</em> a computer program, and every atom is something the program is computing. This idea says the universe is the <em>picture</em> a program draws. The picture can be arranged differently from the program. That one difference is what the whole report is about.</p></div>
+<p>To keep things straight, the report talks about three layers:</p>
+<p class="rules"><b>The engine</b> is the machine: a list of numbers and a rule for changing them. The engine knows nothing about screens or people.<br>
+<b>The chart</b> is the map that says which piece of the engine gets drawn where. It never loses anything, but it does not have to keep neighbors together.<br>
+<b>The render</b> is the picture: everything we can see or measure. That includes us. People, telescopes, and scientists are all patterns in the picture.</p>
+<p>Does someone have to be watching the picture for this to make sense? No. "Render" just means "the output side." A printer prints even if nobody is reading the page. Nothing in this idea needs a viewer.</p>
+<p>The whole idea can be squeezed into three rules. The report calls them postulates, which means "things we assume and then test."</p>
+<p class="rules"><b>Rule 1. Nothing is ever lost.</b> The engine can always be run backward. Every state has exactly one past and one future.<br>
+<b>Rule 2. Near means connected.</b> Two things are "close" when what happens to one strongly affects the other. Distance is not something the engine starts with. It is something you measure, by how much things depend on each other.<br>
+<b>Rule 3. The beginning was written.</b> The starting state of the universe was simple: short enough to write down, not a random mess.</p>
+<p>That is the theory. The rest of this report is about testing it.</p>
+
+<h2><span class="n">2</span>How do you test an idea like this?</h2>
+<p>You cannot open up the real universe and look for the engine. So the report does the next best thing. It builds tiny pretend universes on a computer, where we <em>do</em> know the engine, and checks whether their pictures behave the way our real universe does.</p>
+<div class="word"><span class="lbl">What a toy universe looks like</span>
+<p>Picture a checkerboard with 128 squares on each side. Every square is either on or off. There is one rule, applied to every 2-by-2 block of squares, over and over: look at the block, change it according to a short table, move on to the next block. That is all. It is like a board game that plays itself. Scientists call this a <b>cellular automaton</b>. The rule used most in this report is called Critters, and it is only three lines long.</p></div>
+<p>Critters has a special property: it is <b>reversible</b>. If you record a movie of it and play the movie backward, every frame is exactly what the rule would produce running in reverse. Nothing is ever lost. That is Rule 1, built in.</p>
+<p><b>The honesty rules.</b> It would be easy to cheat when you build a universe and then "discover" things about it. So the report uses two rules to keep itself honest.</p>
+<p>First, the <b>firewall</b>. The program that plays the scientist is only allowed to look at the pictures. It is forbidden from looking at the engine or the chart, and there is an automatic test that fails if it ever tries. Everything the toy scientist "knows," it had to figure out from frames, the same way we have to.</p>
+<p>Second, <b>test your ruler first</b>. Before any measuring tool is trusted on a new universe, it is tried on a universe where the answer is already known. If your ruler says a 12-inch board is 15 inches, you fix the ruler before you measure anything else. Several tools in this report refused to run until they passed their own checks.</p>
+<p><b>Three kinds of claims.</b> Everything in the report is labeled:</p>
+<p class="rules"><b>Measured</b> — a number we got from the toy universes ourselves.<br>
+<b>Checked</b> — physics that scientists already knew, which we rebuilt inside the toy to make sure the toy can do it.<br>
+<b>Guess</b> — an idea we believe but cannot prove. Guesses are always marked.</p>
+<p>One more word you will see: <b>installed</b>. Sometimes a piece of real physics was put into the toy by hand instead of coming out of it on its own — like using a store-bought motor in a science-fair project. Whenever that happened, the report says so.</p>
+
+<h2><span class="n">3</span>The secret doors</h2>
+<p>The first experiment is a game. The builders make a Critters universe and hide a trick in the chart: two rectangles of the screen are swapped. What is drawn in the left rectangle is really happening in the right one, and the other way around. Then the toy scientist is set loose to figure out the laws, from pictures only.</p>
+<p>The scientist does well. It finds a speed limit: nothing moves faster than one square per tick, which plays the part of the speed of light. It finds that the number of "on" squares never changes: matter is never created or destroyed. It finds a zoo of small stable shapes, and gliders that travel at half the speed limit. All of this from watching.</p>
+<p>Then it notices something impossible. Now and then a glider vanishes from one spot and appears far away — about 48 times faster than the speed limit — and always between the same two places. The scientist maps the "doors" and works out the swap. It has discovered the chart without ever being allowed to look at it.</p>
+<p>Now comes the prediction. If the scientist's map is right, then a plain-looking spot on the screen, next to nothing special, is secretly right beside the inside of the far door in the engine. On the screen the two spots are so far apart that no signal could cross between them in the time the experiment takes. In the engine, they are touching.</p>
+<div class="word"><span class="lbl">The game that tests it</span>
+<p>Two players stand at the two spots. Each is given a random question and must answer at the same moment, with no time to send a message. If the players are truly cut off from each other, there is a highest possible score they can reach by matching their answers. Physicists know this maximum: it is 2. In the toy, the two spots scored 4. At any other pair of spots, the score was exactly 2.</p></div>
+<p>Why does this matter? Because our real universe does the same thing. Pairs of particles can be prepared so that, even when they are far apart, measuring one instantly tells you about the other, and their scores beat the "cut off" limit. This is called <b>entanglement</b>. Einstein did not like it and called it "spooky action at a distance." Real experiments have confirmed it many times.</p>
+<p>In this report's picture, it is not spooky at all. Two entangled particles are far apart <em>on the screen</em>. In the engine, they are one thing, or next-door neighbors. Nothing travels between them, because nothing needs to.</p>
+<div class="honest"><span class="lbl">Being honest</span>
+<p>In the first version of the game, the doors also let messages leak through, which real entanglement never does. A second version fixed the leak: the two spots showed exactly the pattern real particles show (a score of about 2.83, the real-world maximum), and no messages got through. But in that second version the quantum rule was installed by hand. So the toy shows how the architecture could explain entanglement; it does not prove that it does.</p></div>
+
+<h2><span class="n">4</span>Which rules could make a universe?</h2>
+<p>If the universe runs on a rule, which rule? You cannot try them all. For 2-by-2 blocks of on/off squares, there are about 20 trillion possible rules. So the report does something different. Instead of searching, it writes down requirements and lets the requirements throw rules out.</p>
+<p>The requirements are simple. The rule must be reversible (nothing lost). It must have no favorite direction (turning the board should not change the physics). It must keep something constant (like the amount of matter). And an empty board must stay empty. That is all.</p>
+<p>Out of 20 trillion rules, exactly 32 pass. It works like a guessing game: every clue removes most of the suspects. In three dimensions, with 2-by-2-by-2 blocks, the number of rules to start with is about a 1 followed by 507 zeros. The same four requirements leave about 268 million. Going from flat to 3-D throws out far more, because "no favorite direction" is a much stronger demand in 3-D.</p>
+<p>Then a surprise. Among the 32 survivors, universes are not rare. Nine of them have space with a speed limit and particles that fly around in it. The hard part is not finding a universe. The hard part is writing down the requirements.</p>
+<p><b>The same trick on real physics.</b> Real particles carry electric charges: the electron's is −1, the proton's is +1, and quarks carry thirds. Why those numbers? It turns out that if you demand that the math of particle physics not break in a certain way (physicists call the breaking an "anomaly"), there is exactly one set of charges that works for a family of particles. It is the set we observe. That is why a proton and an electron cancel out exactly and atoms are neutral. Nobody had to tune it.</p>
+<p><b>Counting the knobs.</b> Here is a worry. If the rule and the starting state can be adjusted to match whatever we see, then the idea could "explain" anything and would mean nothing. So the report measures both sides in the same units.</p>
+<p>First side: how much information have all of physics's measurements given us about the universe's constants? Every constant we know — the mass of the electron, the strength of electricity, and so on — is known to some number of decimal places. Adding up all those decimal places, counted in yes-or-no questions, comes to about 278 questions' worth.</p>
+<p>Second side: how much freedom does the simplest 3-D rule set have? Its 268 million surviving rules can be told apart with 28 yes-or-no questions.</p>
+<p>So a 3-D on/off engine has 28 questions of freedom against 278 questions of facts to match. A lock with 28 switches cannot be set to match 278 measurements by luck. If such a rule fit our universe, it would not be a coincidence: 250 of those facts would be predictions.</p>
+<div class="honest"><span class="lbl">Being honest</span>
+<p>This does not mean we have found the rule. Nobody has shown that any of the 268 million rules produces our universe. The count shows what tuning <em>could</em> and <em>could not</em> excuse. The search itself is unfinished, and the hardest part of it is described in section 10.</p></div>
+
+<h2><span class="n">5</span>Space is part of the picture</h2>
+<p>Rule 2 says distance is something you measure, not something the engine starts with. Here is how the toy scientist measures it without a ruler: poke one spot, then see how long the disturbance takes to reach every other spot. Spots that feel the poke quickly are near. Spots that never feel it are far.</p>
+<p>Using only those timings — never the square numbers — the scientist draws a map. For an honest engine, the map comes out as a flat sheet. Then the builders wire a shortcut into the engine, so two far-apart places are secretly connected. The scientist's map grows a tunnel joining two places that looked far apart. Nobody drew the tunnel. It appeared because the timings said so.</p>
+<figure><div class="frame">IMG:maps</div>
+<figcaption><b>Figure 1.</b> Maps drawn from timing alone. Left: an honest engine gives a flat mesh. Right: when a shortcut is wired into the engine, the map grows a tunnel — a wormhole — joining two places that looked far apart. The colors show the hidden wiring, which the map-maker was never shown.</figcaption></figure>
+<p>There is a second way to measure nearness, using entanglement. Remember that two entangled things share information: knowing one tells you about the other. So define distance by sharing. Two spots that share a lot are near; spots that share nothing are far. The report builds a simple quantum field, puts it in its calmest state, and measures how much every spot shares with every other. A map drawn from sharing alone matches the true layout almost perfectly.</p>
+<p>Then the builders play with it. Connect two far-apart spots strongly, and the map folds so that the spots touch. Cut every connection along a line, and the map tears into two separate islands. Space, in this toy, is literally the shape of the sharing.</p>
+<figure><div class="frame">IMG:entangle</div>
+<figcaption><b>Figure 2.</b> Space from sharing. Left: the calm field's map is a flat sheet. Center: connecting two far-apart spots folds the map so they touch. Right: cutting all the connections along a line tears the map into two islands.</figcaption></figure>
+<p>Now add gravity. Put a heavy blob in the middle of the field and draw the map again. The map dips into a funnel around the blob. You may have seen a picture of a bowling ball on a trampoline as a way to show how heavy things bend space. In this toy nobody drew the trampoline. The dip came out of the sharing pattern, and the shortest path from one side to the other bends around the heavy spot, the way light bends around the Sun.</p>
+<figure><div class="frame">IMG:curved</div>
+<figcaption><b>Figure 3.</b> Gravity's shape from sharing. Left: the heavy blob (bright) and the shortest path across (green), which bends around it. Center: with no blob, the map is flat. Right: with the blob, the map is a funnel.</figcaption></figure>
+<p>One last test of Rule 2. The builders write all three rules as a program, start it from about fifty bytes of seed — shorter than this sentence — and hand the renderer nothing but a list of engine pieces with their names scrambled. Can it rebuild space? A renderer that only <em>watches</em> fails: things that beat with the same rhythm look close even when they are not. A renderer that <em>pokes</em> and times the answer succeeds, and finds a two-dimensional space with most of the hidden wiring recovered. In a world like this, space is made of cause and effect.</p>
+
+<h2><span class="n">6</span>Gravity, light, and the tests the real sky already ran</h2>
+<p>A map is not enough; things have to move. So the field is given a rule for waves, and the toy starts making predictions.</p>
+<p>First, gravity pulls. When each wave packet's energy is allowed to tug on the field around it, two packets flying side by side fall toward each other and merge. Turn the pull off and they fly straight. The pull only works when it reaches far; a short-range version does nothing. Real gravity reaches across the universe, and this toy needed that too.</p>
+<figure><div class="frame">IMG:selfgrav</div>
+<figcaption><b>Figure 4.</b> Two beams of waves, photographed with a long exposure. Top: with no gravity, they fly side by side forever. Bottom: with gravity turned on, they fall together and merge into one.</figcaption></figure>
+<p><b>Everything falls the same.</b> Galileo is said to have dropped two different balls from a tower and found that they hit the ground together. Physicists call this the equivalence principle, and a satellite named MICROSCOPE recently checked it to fifteen decimal places. The first version of the toy <em>failed</em> this test: it bent different colors of light by different amounts, and even blocked some colors. That version of the idea is dead. The fixed version, where gravity works by changing the shape of space instead of acting like a thick fog, passed: all colors bend the same way, and packets of different mass fall together.</p>
+<p><b>Does the grid show?</b> A checkerboard has special directions: along the rows, and along the diagonals. Our universe, as far as anyone can measure, has none. Light goes the same speed every way, and there is no experiment that tells you whether you are moving or standing still. In the toy, waves on a plain grid go 20 percent faster in some directions than others, and a moving observer can tell it is moving. But a grid made by sprinkling points at random, instead of in rows, has no special direction, and a moving observer cannot tell. The price is a little fuzz, which averages away at large sizes. So the plain checkerboard is dead, and a random sprinkle survives.</p>
+<p><b>Gravity waves.</b> When heavy things crash together, they send out ripples in space itself. In the toy, a flash of light and a gravity ripple are released from the same spot and race across 450 squares. They arrive at exactly the same moment, because they ride the same grid with the same rule. The builders also made a version where gravity has its own separate grid. Its ripple lost the race by half the track.</p>
+<p>The real sky ran this race in 2017. Two dead stars crashed together 130 million light-years away and sent out a gravity wave and a flash of light. After 130 million years of travel, the two arrived at Earth less than two seconds apart. Any version where gravity rides its own separate grid would have had them arrive years apart, not seconds. It is ruled out. A one-grid version predicts a tie, forever.</p>
+<figure><div class="frame">IMG:ripple</div>
+<figcaption><b>Figure 5.</b> Gravity waves in the toy. Top left: a ripple in space spreading out in a circle. Top right: the race — the light (orange) and the gravity ripple (blue) run exactly on top of each other, while the separate-grid version (green) falls behind. Bottom left: a "breathing" wave, the kind real detectors have ruled out. Bottom right: how far each version is from what the sky measured.</figcaption></figure>
+<p><b>Which way do the ripples wiggle?</b> Real gravity-wave detectors (LIGO and Virgo) measure how a passing ripple stretches and squeezes space. Einstein's theory says the ripple stretches one way while squeezing the crosswise way. A simpler version of the toy made ripples that "breathe," stretching all directions at once. The detectors say real ripples do not breathe. So the breathing version is dead too.</p>
+<p>The builders then made the stretch-and-squeeze version, in three dimensions (it cannot exist in two). It passed. Its ripples stretch and squeeze the right way. A source that only puffs in and out makes no ripple at all, just as Einstein's theory says. And light bends around a heavy object 1.93 times as much as the old Newton-style guess; Einstein's answer is 2.00, and it was confirmed during a solar eclipse in 1919.</p>
+<p>This is how science is supposed to work. Some versions of the idea are already dead, killed by real measurements. The versions still standing are the ones the report keeps building.</p>
+<p><b>Einstein's equation from bookkeeping.</b> The deepest gravity result is hard to explain without math, so here is the short version. Einstein's equation says how matter bends space. In the toy, that equation is not put in. It comes out of keeping track of how much sharing (entanglement) each region has, and how the sharing changes when you warm a region up. Every region's sharing changes by exactly the amount a single formula predicts, with no adjustable numbers — and that formula, translated into the language of curved space, is Einstein's equation in its simplest form. The toy also measures a "price" for sharing across a boundary, about a third of a unit for every unit of length, and that price plays the part of the strength of gravity. The numbers are <b>measured</b>. One important piece is <b>installed</b>: the dictionary that translates between sharing and curved space was borrowed from mainstream physics, not built here.</p>
+
+<h2><span class="n">7</span>Waves and dots</h2>
+<p>Now for the strangest part of real physics. Shine light through two narrow slits onto a screen and you get stripes: bright, dark, bright, dark. Waves do that. When two ripples meet, they add up in some places and cancel in others. But light also arrives as tiny dots, one at a time. Send the dots through one at a time and they still build up stripes. Each dot seems to know about both slits.</p>
+<p>In this report's picture there is no puzzle. The <em>wave</em> lives in the engine. The <em>dot</em> is what the renderer draws. The wave goes through both slits, because it is a wave. The renderer draws a dot in a random spot, choosing spots where the wave is strong more often. Dot by dot, the stripes appear.</p>
+<figure><div class="frame">IMG:duality</div>
+<figcaption><b>Figure 6.</b> Left: in the engine, one wave passes through both slits and makes stripes. Right: on the screen, the renderer draws single dots, and the dots pile up into the same stripes. The orange curve shows the wave's strength.</figcaption></figure>
+<p>Could an ordinary engine, where each particle secretly picks one slit, fake this? The toy measures the answer: no. With both slits open, some spots on the screen get <em>fewer</em> dots than they got with only one slit open. At the darkest spot, opening the second slit cuts the dots down to about 5 percent. If each particle picked one slit, opening a second slit could only ever <em>add</em> dots. Waves can cancel; piles of dots cannot. So whatever the engine is, it must be able to do what waves do. (The renderer's dot-drawing rule, called the Born rule, was installed here.)</p>
+<p><b>Watching the slits.</b> Put a detector at one slit that notes which way each particle went. The stripes fade — a famous result. But the toy shows what really happened. Take all the faded dots and sort them by what the detector wrote down. Within each pile, the stripes come right back, just shifted a little. Nothing was destroyed. The pattern got tangled up with the detector's notes, and untangling the notes brings it back.</p>
+<figure><div class="frame">IMG:eraser</div>
+<figcaption><b>Figure 7.</b> Top: no detector — stripes. Second row: detector on, all dots together — the stripes are washed out. Lower rows: the same dots sorted by the detector's notes — the stripes return in each pile, shifted.</figcaption></figure>
+<p>Scientists argue about what a measurement "really" does to a particle. In this picture, a measurement is a copy from the engine to the screen. The engine never forgets anything (Rule 1); the screen just shows one sample at a time.</p>
+
+<h2><span class="n">8</span>Why time only goes forward</h2>
+<p>The engine's rule runs just as well backward as forward. So why does time only go one way for us? Why does a dropped egg break but never un-break?</p>
+<p>The toy's answer uses a number called <b>entropy</b>, which you can think of as a messiness score: how many different arrangements of the little squares would look the same when you squint. A neat blob has a low score; a spread-out cloud has a high one.</p>
+<p>Start with a tight blob of about two thousand "on" squares. Run the rule. The blob spreads out, and the messiness score climbs from 3,831 to about 7,160, then levels off. Now run the rule backward. The score drops all the way back to 3,831, and the blob comes back exactly, square for square. The engine did not forget anything.</p>
+<p>But flip one single square before running backward — one square out of sixteen thousand — and the blob never returns. The score stays high. A fifth of the whole board ends up scrambled. One tiny mistake, and the past is gone for good.</p>
+<figure><div class="frame">IMG:arrow</div>
+<figcaption><b>Figure 8.</b> The messiness score over time. Blue: the blob spreads out. Green: running backward exactly brings the score all the way down. Orange: flipping one square before running backward — the score never comes down.</figcaption></figure>
+<p>Where you flip the square matters. Flip one in the middle of the spreading cloud, and the past is destroyed. Flip one out in empty space, away from everything, and the past survives, missing just one square. Mistakes only spread by bumping into things. In this toy, chaos rides on matter.</p>
+<p>So time's arrow is not in the rule. It is in us: we describe the world by squinting, and squinting cannot be undone.</p>
+<p><b>Records happen by themselves.</b> Do you need anything special to make a measurement? The toy crashes gliders into every one of its 456 small stable shapes, from many angles — 3,192 crashes in all. One in five leaves behind a new stable shape that was not there before and stays put for hundreds of ticks. That is a record: a permanent mark saying "something hit here." Detectors do not need special physics. They are as ordinary as weather.</p>
+
+<h2><span class="n">9</span>Black holes that glow</h2>
+<p>Near something very heavy, clocks run slow. That is real; GPS satellites have to correct for it. The toy builds two identical ticking clocks at different depths of a gravity well and measures how much the deeper one slows. The answer matches Einstein's formula to four decimal places, with nothing adjusted.</p>
+<p>Then the builders make a black hole. There are two ways to think about one. The first is a place where light freezes and cannot climb out. In the toy, that version does something surprising: on a grid, the frozen light eventually bounces back out, because the grid has a smallest size and cannot squeeze the light any further. The second way is to think of space itself as a river, flowing inward, faster than light near the center. The toy builds that river.</p>
+<p>The river version <b>glows</b>. Stephen Hawking predicted in 1974 that black holes should give off a faint heat, and the toy's hole does, with no glow put in by hand: its temperature is 94 percent of Hawking's formula. And the toy can see something no telescope can. Each little bit of glow has a partner that falls in, and the two stay connected. The report tracks the partners and finds them right where the theory says they should be.</p>
+<p><b>The black hole disappears.</b> A glowing hole slowly loses energy and shrinks away. Hawking's math seemed to say that when it is gone, all the information about what fell in is gone too — and that would break Rule 1. Physicists have argued about this "information paradox" for fifty years.</p>
+<p>The toy lets its hole evaporate and keeps exact track of everything. Three curves are drawn for how much the outside "forgets." The exact curve rises as the hole glows, then turns around and comes all the way back down to zero when the hole is gone: nothing was lost. Hawking's simple curve keeps climbing forever. A third curve, from a modern formula called the island rule, uses one number measured from the toy and lands close to the exact answer.</p>
+<figure><div class="frame">IMG:page</div>
+<figcaption><b>Figure 9.</b> Left: how much the outside forgets, over time. Orange: the exact answer — it rises, turns over, and returns to zero. Gray: Hawking's curve, which never turns. Green: the island formula, close to the truth. Top right: the glow's spectrum sitting on the predicted curve. Bottom right: the hole shrinking (the green line) as it glows.</figcaption></figure>
+<div class="honest"><span class="lbl">Being honest</span>
+<p>This black hole lives in one dimension — on a line, not in 3-D space — and real black holes have features this one cannot copy. The island rule was installed, not derived. What the toy shows is that a reversible engine with a glowing horizon returns its information, and that the modern formula tracks the truth.</p></div>
+
+<h2><span class="n">10</span>Particles that push on each other</h2>
+<p>In most of the toys so far, particles pass right through each other. Real particles push and pull. Building a toy where they do is much harder — the computer's memory fills up fast — so the report starts with the simplest case there is: electric force in a world that is just a line.</p>
+<p>Even in one dimension, real things happen. Two opposite charges get tied together by a string of electric field, and pulling them apart stores more and more energy. Pull far enough and the string snaps — but not into two loose ends. The snap makes a new pair of particles, one on each end, like a rubber band that grows two new ends when it breaks. The toy sees all of this, and the mass of the smallest stuck-together pair comes out within 1 percent of the exact answer physicists worked out by hand.</p>
+<p><b>The hardest problem: handedness.</b> Hold up your two hands. They are mirror images; a left glove will not fit a right hand. Some particles in our universe are "left-handed" in a similar way, and their right-handed twins either do not exist or behave completely differently. This is one of the deepest facts about the real universe. And it is a problem for any grid-based engine, because a grid always makes left and right in matching pairs. Physicists have a theorem about it, and it has been a wall for fifty years.</p>
+<p>The report measures the two known ways around the wall. First: in a two-dimensional toy, the left-handed particle lives along one edge and its right-handed twin along the <em>opposite</em> edge. They still come as a pair, but they are separated by space instead of sitting on top of each other. Second: with the right number of particles interacting, the unwanted twin can be erased entirely. In the toy, that number is exactly eight — not six, not ten. In our three-dimensional universe, the same math says sixteen. And sixteen is exactly the number of particles in one family of the real Standard Model, <em>if</em> you count one extra particle nobody has seen: a right-handed neutrino. That missing particle is also a candidate for dark matter, the invisible stuff that holds galaxies together. One number touching three riddles.</p>
+<p><b>Mass with no mass ingredient.</b> The last experiments take the smallest genuinely one-handed model anyone knows and ask: can its particles get mass, when the usual way of giving particles mass is forbidden? At tiny sizes, solved exactly by two completely separate methods that agree to six decimal places, the answer is yes. The interactions alone create a gap that acts like mass.</p>
+<p>The final experiment found something unexpected. Two different tools kept reporting an energy level that "should not exist." Instead of blaming the tools, the builders searched everywhere and found it: the lowest-energy excitation of this model carries a charge, which the earlier tools were built not to see. The report says plainly that this is two data points, and two points cannot tell a trend from a coincidence.</p>
+<div class="honest"><span class="lbl">Being honest</span>
+<p>Building one-handed particles that also carry forces, on a grid, in three dimensions, is an unsolved problem for all of physics, not just this report. It is the biggest wall this program faces. Everything in this section measures the shape of the wall; none of it climbs over.</p></div>
+
+<h2><span class="n">11</span>Looking at the real sky</h2>
+<p>Rule 3 says the beginning was written: simple, short, not random. If that is true, could the beginning have left fingerprints we can still see?</p>
+<div class="word"><span class="lbl">The universe's baby picture</span>
+<p>Light takes time to travel, so looking far away means looking into the past. The farthest thing we can see is a faint glow left over from when the universe was only 380,000 years old, before any stars existed. It is called the cosmic microwave background, or CMB. Satellites named WMAP and Planck have photographed it across the whole sky. It is the oldest picture there is.</p></div>
+<p>Two toy results tell us where to look. First, most fingerprints of a simple beginning are unreadable: a random-number recipe more than about forty letters long already looks perfectly random. Second, the engine's own chaos scrubs patterns away, like shuffling a deck of cards — with one exception. If the starting state has a <b>symmetry</b>, such as being the same in a mirror, the rule cannot break it. A mirror-symmetric beginning stays mirror-symmetric forever. So the only fingerprints worth looking for are symmetries and alignments, in the biggest patterns of the oldest picture.</p>
+<p>Here is the interesting part. Astronomers already know of three odd things in the biggest patterns of the CMB. The two largest patterns line up with each other when they should not. One half of the sky is slightly stronger than the other. And the patterns lean toward being "odd" rather than "even" in a way that is hard to explain. Each one alone is like flipping four or five heads in a row: unusual, but it happens. Most astronomers call them flukes.</p>
+<p>This report says: if the beginning was written, these three things are not three separate flukes. They are one fingerprint. That changes the odds. The report reads the real Planck and WMAP photographs from the raw files, with a tool it built and tested itself, and compares them against ten thousand fake skies with no fingerprint. Each odd thing on its own comes out at about the 1-in-20 level, just as astronomers found. All three together come out between 1-in-80 and 1-in-300, depending on which Planck photo you use.</p>
+<figure><div class="frame">IMG:firstlight</div>
+<figcaption><b>Figure 10.</b> The real sky. Top left: the CMB, the universe's baby picture, with the directions of its two biggest patterns marked by the two rings that nearly touch. Top right: the strength of each pattern size compared with the standard prediction. Bottom: each odd feature (orange line) compared with ten thousand fingerprint-free skies (blue bars).</figcaption></figure>
+<p><b>The mirror test.</b> The sharpest test is for an exact mirror symmetry. The report checks 240 possible mirror directions. No mirror is found. That is a real result: a beginning that was perfectly mirror-symmetric is ruled out, at least at the sizes we can see.</p>
+<p><b>The echo.</b> There is a fair objection to the odds above: the three odd things were noticed <em>before</em> this idea predicted them. So the report registered a fresh test in advance. The CMB has a second layer, called polarization, which is like a second photo of the same patterns taken a different way. If the odd things are a real fingerprint, they should show up again in the second photo, in the same directions. If they are flukes, they should not.</p>
+<p>The result: no echo. But the second photo is very noisy, and the report measures how noisy. With today's data, the test would catch a real echo only 32 percent of the time. With the next generation of satellites, it would catch it 98 percent of the time. So the prediction is not confirmed and not killed. It is waiting, with the directions already written down, for a better photo.</p>
+
+<h2><span class="n">12</span>Quantum computers as a referee</h2>
+<p>One more prediction, and this one is being tested right now by real companies. Ordinary computers store bits: 0 or 1. Quantum computers store <b>qubits</b>, which can be entangled with each other, and the number of possibilities they hold doubles with every qubit added. Faking a quantum computer on an ordinary one gets about twice as hard with each qubit; the toy measures the factor at 2.14.</p>
+<p>So: if the engine is an ordinary computer with limited memory — even memory as big as the entire universe could hold — it can only keep exact track of a few hundred entangled qubits at once. The report's estimate is about 400. If real quantum computers grow past that and keep working, the engine must be quantum. If they mysteriously stop working at that size, that would be a clue that the engine is ordinary. Either answer teaches us something, and nobody has to take the report's word for it.</p>
+
+<h2><span class="n">13</span>The scorecard</h2>
+<p>An idea earns respect by what could have proven it wrong. Here is everything that could have, so far.</p>
+<div class="tablebox"><table>
+<tr><th>Prediction</th><th>Checked by</th><th>Result</th></tr>
+<tr><td>Light and gravity waves travel at the same speed</td><td>the 2017 star crash</td><td><b>passed</b></td></tr>
+<tr><td>Gravity waves "breathe"</td><td>LIGO and Virgo</td><td><b>that version is dead</b>; the stretch-and-squeeze version passed</td></tr>
+<tr><td>Light bends twice the Newton amount</td><td>the 1919 eclipse; the Cassini spacecraft</td><td><b>passed</b> (1.93 in the toy; Einstein says 2.00)</td></tr>
+<tr><td>Everything falls the same</td><td>the MICROSCOPE satellite</td><td><b>the fog version is dead</b>; the shape-of-space version passed</td></tr>
+<tr><td>No special direction in space</td><td>the toy (a plain grid has one; a random sprinkle does not) and real-sky tests</td><td><b>the plain grid is dead</b>; the random sprinkle survives</td></tr>
+<tr><td>The CMB's three odd things are one fingerprint</td><td>the real Planck and WMAP maps</td><td>supported, about 1-in-100 to 1-in-300</td></tr>
+<tr><td>The beginning was mirror-symmetric</td><td>240 mirror directions</td><td><b>ruled out</b></td></tr>
+<tr><td>The odd things echo in polarization</td><td>Planck polarization</td><td>open — today's photo is too noisy (a 32 percent chance to see it)</td></tr>
+<tr><td>Quantum computers hit a wall near 400 qubits</td><td>companies building them</td><td>open — decades to go</td></tr>
+</table></div>
+<p>Notice the pattern. Real measurements have killed the plain grid, the fog version of gravity, and the breathing version of gravity waves. What survives is a random-sprinkle grid, with stretch-and-squeeze gravity, and an engine that is either quantum or very cleverly limited. The idea is a family of versions, and the sky has been narrowing down which ones are allowed.</p>
+
+<h2><span class="n">14</span>What we are not saying</h2>
+<div class="honest"><span class="lbl">Being honest</span>
+<p><b>We are not saying the universe is definitely a picture.</b> We are saying the idea can be built and tested, and has not broken.</p>
+<p><b>We did not figure out quantum mechanics from underneath.</b> Real theorems say you cannot get it from an ordinary engine that keeps everything local on the screen. What the report does instead is show that a short list of requirements forces quantum mechanics, and then read those requirements as facts about the engine and the picture. That reading is a guess.</p>
+<p><b>We did not figure out the particles.</b> The report explains why their charges are what they are, but not why there are three families, or why the particles weigh what they weigh.</p>
+<p><b>We can never know the exact starting state.</b> Only its kind — simple and written — leaves any trace, and the report measures how faint that trace is.</p>
+<p><b>Some parts were installed.</b> The entanglement rule in section 3, the dot-drawing rule in section 7, the sharing-to-space dictionary in section 6, and the island rule in section 9 were borrowed from real physics, not built from scratch. The report marks every one of them.</p></div>
+
+<h2><span class="n">15</span>Words used in this report</h2>
+<p><b>Engine</b> — the hidden machine: a list of numbers and a rule for changing them.<br>
+<b>Chart</b> — the map from the engine to the picture. It never loses anything, and it does not have to keep neighbors together.<br>
+<b>Render</b> — the picture: everything we can see or measure, including us.<br>
+<b>Cellular automaton</b> — a grid of cells with a rule applied to every cell over and over. A board game that plays itself.<br>
+<b>Reversible</b> — able to run backward exactly. Nothing is ever lost.<br>
+<b>Entanglement</b> — when two things share information so that knowing one tells you about the other, even far apart.<br>
+<b>Entropy</b> — a messiness score: how many arrangements look the same when you squint.<br>
+<b>Wormhole</b> — a tunnel joining two places that look far apart.<br>
+<b>Equivalence principle</b> — the rule that everything falls the same way in gravity.<br>
+<b>CMB</b> — the cosmic microwave background: the universe's oldest light, its baby picture.<br>
+<b>Polarization</b> — a second property of light, which gives a second photo of the CMB's patterns.<br>
+<b>Symmetry</b> — a pattern that stays the same when you flip, turn, or slide it.<br>
+<b>Handedness (chirality)</b> — being like a left or right hand: a mirror image that cannot be turned into the original.<br>
+<b>Qubit</b> — a quantum bit, which can be entangled with other qubits.<br>
+<b>Installed</b> — a piece of real physics put into a toy by hand instead of coming out on its own.<br>
+<b>Measured, Checked, Guess</b> — the three labels on every claim: a number we got ourselves; known physics rebuilt in the toy; an idea we cannot prove.</p>
+
+<h2><span class="n">16</span>Try it yourself</h2>
+<p>Every experiment in this report is a program you can run. They are free, at <a href="https://github.com/joeleaver/the-rendered-universe">github.com/joeleaver/the-rendered-universe</a>, and most finish in under a minute. You need Python and two add-ons called numpy and pillow. Then:</p>
+<pre>python3 run.py         # a universe, a firewall, and the secret doors
+python3 genesis.py     # space built from fifty bytes
+python3 duality.py     # waves in the engine, dots on the screen
+python3 arrow.py       # time's arrow, and running it backward
+python3 firstlight.py  # the real sky</pre>
+<p>Each one prints a lab notebook as it runs and saves its pictures and movies in the <span class="mono">films</span> folder. The movies are worth watching: the secret doors, the dots building stripes one at a time, and the blob unscrambling itself when time runs backward.</p>
+
+<footer>
+<p>The full research report, with every number, formula, and reference, is <i>The Rendered Universe</i> (<span class="mono">writeup/the-rendered-universe.pdf</span> in the same repository). This version tells the same story for younger readers; where the two differ, the full report is the one to trust.</p>
+<p>Correspondence: J. Leaver. This document reports results from toy models and stated guesses; it has not been peer reviewed.</p>
+</footer>
+</div>
