@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Thirty-nine runnable experiments on one hypothesis: the physical universe is
+**Forty runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1047,9 +1047,10 @@ analog horizon with volume-law capacity (166 nats against ~100 radiated) in
 an integrable medium, whose radiation entropy is the quasiparticle curve,
 with the release at the end. A Page curve with a Page time needs area-law
 capacity, which the derived gravity of parts 22/28/37 supplies for a horizon
-in the derived geometry, and scrambling, which is the interacting-matter
-wall. The island rule stays imported, and in 1+1 dimensions needs JT
-gravity's dilaton.
+in the derived geometry, and scrambling — supplied by construction in the
+next stop's register, and for a hole built from the ledger the
+interacting-matter wall. The island rule stays imported for the chain, and
+in 1+1 dimensions needs JT gravity's dilaton.
 
 <div align="center">
 <img src="films/cut.png" width="820" alt="The island formula on the derived geometry">
@@ -1061,6 +1062,51 @@ the island kept behind the horizon (gold), and from the derived geometry alone (
 </div>
 
 — [`cut.py`](cut.py)
+
+---
+
+### 34 · The Page curve from a scrambling register
+
+Part 39 said what a black-hole Page curve needs: capacity that shrinks as
+the hole radiates, and an interior that scrambles. Part 40 builds the
+smallest engine with both — a register of 120 qubits under Clifford
+dynamics, every entropy exact from a GF(2) rank — and asks what the curve
+alone can tell. Each emission creates a Hawking pair at the horizon, the
+horizon qubit leaves (the hole shrinks by one qubit per quantum), and the
+interior runs L layers of a rule: static, transport (partners pile up at the
+wall — part 24's interior in a register), or scrambling (uniformly random
+two-qubit Cliffords). **Transport and scrambling give the same curve**, the
+Page triangle min(k, N−k) bits (transport exactly; scrambling to 0.01 bits):
+the curve is unitarity plus a finite hole, and says nothing about the
+interior. Three measurements do. A message thrown in before the Page time is
+recovered at the Page time (emission 61.6 ± 0.5, N/2 = 60) from a scrambled
+interior and at emission 91 = N − k₀ + 1, its turn in the pile, from
+transport. The pairwise mutual-information geometry shows a wormhole per
+partner in transport and **nothing at all** in the scrambled interior, while
+every radiation qubit keeps its full 2 bits with the interior as a block —
+watching fails, as in stop 11. And the minimal cut in the circuit's causal
+network (max-flow on up to 56,000 nodes) equals the exact entropy for all
+three rules, switching at the Page time from the radiation's legs to **the
+cut around the interior — the island, as a cut in the engine's causal
+geometry** rather than a rule installed. At one layer per emission no local
+rule keeps up with the horizon, and that starved scrambler's network does
+not saturate its cut (a 40-bit gap). Installed: a finite register that
+radiates from its boundary, and a local rule. Not installed: the curve, any
+schedule, the island rule.
+
+<div align="center">
+<img src="films/scramble.png" width="820" alt="The Page curve from a scrambling register">
+
+<sub>*Top left: the radiation entropy for a static (gray), transport (green)
+and scrambling (blue) interior — the two that store coincide on the triangle.
+Top right: a message dropped in early (solid) or late (thin), and when its
+reference's information reaches the radiation. Bottom left: pairwise mutual
+information, radiation × interior — a wormhole per partner in transport,
+nothing in the scrambled hole. Bottom right: the minimal cut in the circuit
+(circles) against the exact entropy (lines).*</sub>
+</div>
+
+— [`scramble.py`](scramble.py)
 
 ---
 
@@ -1115,6 +1161,7 @@ the island kept behind the horizon (gold), and from the derived geometry alone (
 | 37 | `rt.py` | Can the Ryu–Takayanagi dictionary be measured instead of installed? | The derived geometry is AdS₃ (1.989 ln r) / BTZ (rms 0.016 nats); every interval's entropy vs its endpoint distance is one line at slope c/6 = 1/4G (r = 0.99994); thermal entropy = horizon length/4G; δS = δd/4G under heat (1.04 ± 0.07) | 15s |
 | 38 | `budget.py` | What is the evaporating hole's energy budget, derived? | Excess energy above the flowing ground state 0.0106/site (dispersion = state); reservoir drains at the black-body rate (πT_H²/12 to 12%); lifetime ~6,900 ticks — part 24's schedule was compressed 35×, and its overtaking of the partners was the compression | 7m |
 | 39 | `cut.py` | Can the island formula run on the derived geometry — and what is this hole? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — an analog horizon with volume-law capacity in an integrable medium: the quasiparticle curve, not a black hole's | 5m |
+| 40 | `scramble.py` | Can the Page curve be produced without installing it — and does it reveal the interior? | Clifford register, exact entropies: transport and scrambling give the same triangle; a message returns at the Page time (scrambled) or at its turn in the pile (transport); pairwise MI is blind to a scrambled interior; the circuit's minimal cut equals the entropy and past N/2 goes around the interior — the island as a cut | 1m |
 
 ## Quickstart
 
@@ -1148,6 +1195,7 @@ python3 born.py       # the Born rule from a thermal detector, and the g2 seam
 python3 rt.py         # Ryu-Takayanagi measured: entropies are geodesic lengths in the derived geometry
 python3 budget.py     # the evaporating hole's energy budget, derived (and part 24's schedule audited)
 python3 cut.py        # the island formula on the derived geometry, and what the hole is
+python3 scramble.py   # the Page curve from a scrambling register, and the island as a cut
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1159,7 +1207,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty figures, an
+research report: abstract, claim taxonomy, thirty-one figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
