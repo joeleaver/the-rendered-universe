@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-one runnable experiments on one hypothesis: the physical universe is
+**Forty-two runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1147,6 +1147,47 @@ clock.*</sub>
 
 ---
 
+### 36 · Fast scrambling and the chart
+
+A black hole scrambles in a time ~ log S (Sekino–Susskind); a local rule
+on the rendered geometry cannot — part 41's rule takes H/(L+1) emissions
+to carry a message from the far wall of a hole of H sites to its horizon.
+Part 42 keeps everything and changes only the *wiring* of the rule's CZ
+layer, from the rendered line to a fixed random 6-regular graph — a chart,
+as arbitrary as stop 1's doors. A message dropped at the rendered wall of a
+hole past its Page time comes out after 0.50 H + 2 emissions on the line
+(10 → 130 for H = 16 → 256) and after **a flat 4–6 emissions on the
+wiring** (0.5 log₂ H + 1.3), 22× faster at H = 256, Page triangle intact.
+Shortcuts added to the line interpolate (medians 34 → 19 → 14 → 7 emissions for 0, 1, 4, 64 doors). A hypercube is
+*slower* than the line, for an exact reason: over GF(2) its adjacency
+matrix squares to a multiple of the identity, so nothing spreads past one
+hop. The physicist on the rendered line sees the message cross 128 sites in
+5 emissions — **an apparent speed of 26 against a
+light speed of 1**, the anomaly that located the doors in stop 1, now
+coming out of a black hole; the pairwise geometry sees no wiring, the
+dropped message (an intervention) does. And the control parts 40–42
+needed: twelve qubits in a statevector with T in place of S (non-Clifford)
+give the same triangle, the same recovery, and no pairwise structure —
+not a stabilizer artifact. Installed: the wiring, the register, one rule.
+Not installed: the curve, the scrambling time, or dynamical randomness.
+Class C: a black hole's fast scrambling is what a non-isometric chart on
+its horizon looks like from the render (standard reading: non-local
+coupling of the S_BH degrees of freedom — the same statement).
+
+<div align="center">
+<img src="films/wiring.png" width="820" alt="Fast scrambling and the chart">
+
+<sub>*Top left: scrambling time against hole size, log–log — the line grows
+with the hole, the hidden wiring stays flat, the hypercube is worse than
+the line. Top center: the delay against the number of doors. Top right: what
+the radiation knows of the message, emission by emission. Bottom: the
+twelve-qubit non-Clifford control.*</sub>
+</div>
+
+— [`wiring.py`](wiring.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1200,6 +1241,7 @@ clock.*</sub>
 | 39 | `cut.py` | Can the island formula run on the derived geometry — and what is this hole? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — an analog horizon with volume-law capacity in an integrable medium: the quasiparticle curve, not a black hole's | 5m |
 | 40 | `scramble.py` | Can the Page curve be produced without installing it — and does it reveal the interior? | Clifford register, exact entropies: transport and scrambling give the same triangle; a message returns at the Page time (scrambled) or at its turn in the pile (transport); pairwise MI is blind to a scrambled interior; the circuit's minimal cut equals the entropy and past N/2 goes around the interior — the island as a cut | 1m |
 | 41 | `qca.py` | Can a fixed local rule — a Clifford cellular automaton — do what random gates did? | Trace of the rule decides (periodic / glider / fractal): all 11 fractal rules give the black-hole curve with no random number drawn; all 3 glider rules a half-transparent hole; the fractal rule stores at one layer per emission | 5m |
+| 42 | `wiring.py` | Does the same fixed rule on a hidden wiring scramble fast — and what does the rendered line show? | Line: delay 0.50 H + 2; 6-regular wiring: flat 4–6 emissions (0.5 log₂ H + 1.3), 22× faster at H = 256; hypercube slower than the line (A² ∝ I over GF(2)); apparent rendered speed 26 — the doors' anomaly from a black hole; non-Clifford control agrees | 4m |
 
 ## Quickstart
 
@@ -1235,6 +1277,7 @@ python3 budget.py     # the evaporating hole's energy budget, derived (and part 
 python3 cut.py        # the island formula on the derived geometry, and what the hole is
 python3 scramble.py   # the Page curve from a scrambling register, and the island as a cut
 python3 qca.py        # the same curve from a fixed rule: a Clifford cellular automaton, classified by its trace
+python3 wiring.py     # fast scrambling from a hidden wiring: the chart, seen from a black hole
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1246,7 +1289,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-two figures, an
+research report: abstract, claim taxonomy, thirty-three figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
