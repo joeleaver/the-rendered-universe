@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Thirty-five runnable experiments on one hypothesis: the physical universe is
+**Thirty-six runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -938,6 +938,34 @@ band, at the bound at 0° and 90°, peak 2.85 at 45°. Right: the marginal audit
 
 — [`singlet.py`](singlet.py) · [`engine/qdeep.py`](engine/qdeep.py)
 
+### 30 · The Born rule, derived — and where the derivation stops
+
+Part 7 sampled its clicks from |ψ|². Part 36 replaces the sampler with a
+physical screen: absorbing cells whose internal phases are read from the
+engine's own thermal gas by a parity readout (uniform to KS = 0.0012 over
+576,000 samples; no random-number generator anywhere in the detector), and
+which click when a deposit completes a quantum. **Every cell's click
+probability is linear in the energy it absorbed** (slope 0.99, exponent 1.03)
+— for the thermal detector and for one with a non-uniform but smooth
+microstate density (same law, half the rate) — while a cold detector never
+clicks. The double slit assembles from physical clicks (r = 0.990 to the
+wave's energy; fringe spacing 14.5, the wave's own). Then the seam: one
+quantum on two halves of the screen gives coincidences at **g² = 1.05** (a
+photon: 0), with Poisson counts per shot. What the sampler had installed was
+not the Born rule but the indivisibility of the quantum.
+
+<div align="center">
+<img src="films/born.png" width="820" alt="The Born rule, derived">
+
+<sub>*Left: detector phases read from the gas, uniform. Center left: click
+probability per cell against absorbed energy — thermal detector on slope one,
+phase-squared detector on one half, cold detector at zero. Center right: the
+double slit from physical clicks against the wave's energy. Right: the seam —
+g² = 1 against a photon's 0.*</sub>
+</div>
+
+— [`born.py`](born.py) · [`render/detector.py`](render/detector.py)
+
 ---
 
 ## Every experiment
@@ -987,6 +1015,7 @@ band, at the bound at 0° and 90°, peak 2.85 at 45°. Right: the marginal audit
 | 33 | `smg.py` | Can one-handed matter be given mass with every mass term forbidden? | Interacting gap 1.83 exceeds the free 1.66 with all bilinear masses charge-forbidden — mass from interactions alone, agreed to six decimals by a tensor backend and exact diagonalization | 2m |
 | 34 | `massgap.py` | What is the lowest excitation of the chiral model — and does the gap survive scaling? | The wall itself diagonalized exactly (L = 6, 237,400 states, gap 1.4203); the true first excitation is **charged** (0.85 at L = 6, below the neutral gap) and was invisible to every sector-pinned instrument; Fermi step erodes 1 → 0.49 without closing | 2m |
 | 35 | `singlet.py` | Can the installed singlet law be derived instead? | A quantum register with the Born rule as its only installed rule: the unchanged part-2 physicist measures \|S\| = 2.834 ± 0.037; E(δ) on −cos δ (rms 0.016); no-signaling a theorem (reduced states equal to 10⁻¹⁶) | 1m |
+| 36 | `born.py` | Can the Born rule be derived instead of installed? | Clicks from a thermal detector read from the engine's gas: P(click) linear in absorbed energy (slope 0.99); fringes from physics (r = 0.990); the seam measured — g² = 1.05 vs a photon's 0, Poisson counts — so what was installed was the quantum's indivisibility | 15s |
 
 ## Quickstart
 
@@ -1016,6 +1045,7 @@ python3 dmrg.py       # the tensor engine, validated against every exact answer
 python3 smg.py        # mass from interactions alone, confirmed two ways
 python3 massgap.py    # the wall diagonalized, and the charged excitation below the gap
 python3 singlet.py    # the installed singlet law removed: a quantum register instead
+python3 born.py       # the Born rule from a thermal detector, and the g2 seam
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1027,7 +1057,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, twenty-six figures, an
+research report: abstract, claim taxonomy, twenty-seven figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
@@ -1054,8 +1084,8 @@ is argued).
    system whose answer is known before being trusted. Several instruments in
    this program refused to run until their own validators passed.
 3. **Installed ≠ emergent** — where quantum statistics were installed rather
-   than derived, the code and paper say so plainly — and part 35 begins
-   retiring that list by deriving its first entry.
+   than derived, the code and paper say so plainly — and parts 35–36 begin
+   retiring that list by deriving its first entries.
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -1065,7 +1095,8 @@ engine/       the mechanism: reversible block CA (any k-state rule), scalar
               field dynamics, deep matter (an installed law, then a quantum
               register) — knows nothing about screens
 render/       the chart: engine → screen projection (identity almost
-              everywhere, and that "almost" is the whole story)
+              everywhere, and that "almost" is the whole story); the
+              thermal detector screen (detector.py)
 physicist/    the observer: forbidden by tests/test_firewall.py from
               importing engine or render — knows only frames
 observatory/  research instruments: causal geometry, Gaussian-state
