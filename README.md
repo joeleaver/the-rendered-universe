@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Thirty-seven runnable experiments on one hypothesis: the physical universe is
+**Thirty-nine runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -510,6 +510,14 @@ via replica wormholes, and whether the universe's engine implements that
 identification remains the information-paradox question of the axiom
 collider.
 
+**Corrected by parts 38–39** (stops 32–33): the hole's energy-per-length,
+derived from the flowing Hamiltonian, is 35× the prescribed value, so the
+retreat schedule was compressed 35× and the "overtaking" of the partners was
+the compression; and the island formula's 0.5-nat tracking depended on the
+four candidate islands — minimized over all islands it sits flat at 1.8 nats
+while the exact curve rises to 5. The exact Page curve stands; the island
+claim does not.
+
 <div align="center">
 <img src="films/page.png" width="820" alt="The Page curve, measured">
 
@@ -993,6 +1001,62 @@ Right: the first law as geometry — δS against (1/4G) δd.*</sub>
 
 — [`rt.py`](rt.py)
 
+### 32 · The hole's energy budget, derived
+
+Part 24's retreat ran on a prescribed energy-per-length ρ = 3×10⁻⁴. Part 38
+derives it: the flow is a term in H(a), which a static profile conserves
+exactly, so the only reservoir the radiation can draw on is the state's
+excess energy above the flowing ground state inside the flow — **0.0106 per
+site**, from the tilted dispersion and from the state alike, a plateau
+inside and zero outside. Under the static flow the reservoir drains and the
+exterior gains at one rate, and that rate is the **black-body luminosity**
+πT_H²/12 of a 1D fermionic horizon to 12%. Energy conservation fixes the
+lifetime at ~6,900 ticks against part 24's 492: the schedule was compressed
+35×, and at the physical rate the retreat (0.035/tick) is 12× slower than the
+partners' 0.4 inward drift — part 24's overtaking mechanism *was* the
+compression. Run at the physical rate, the hole loses a fifth of its length
+in 900 ticks and the radiation entropy only rises. The prescribed constant
+is retired; the physical-rate Page curve of this hole is out of reach.
+
+<div align="center">
+<img src="films/budget.png" width="820" alt="The hole's energy budget, derived">
+
+<sub>*Left: the excess energy plateau inside the flow, and the reservoir
+draining as the exterior gains. Center: evaporation at the physical rate —
+the horizon barely moves while the radiation entropy rises. Right: the
+accounting.*</sub>
+</div>
+
+— [`budget.py`](budget.py)
+
+### 33 · The island formula, audited
+
+Part 37 measured Ryu–Takayanagi on the static chain; part 39 asks whether the
+island formula can run on the derived geometry alone, and gets two measured
+answers. First, the vacuum-calibrated line holds at t = 20 (r = 0.99) and
+then **fails as the hole radiates** (slope 0.16 → 1.3, rms 2.6 nats): the
+interior's entanglement is with the distant radiation, invisible to two
+blocks at the cuts. Second, and unexpectedly: minimized over *all* islands,
+the island formula takes the whole interior and **sits flat at 1.83 nats**
+from t = 80 to 260 while the exact entropy rises from 2.3 to 5.0 — in one
+dimension every cut costs the same μ, so nothing plays the role of a growing
+horizon area. Part 24's 0.5-nat agreement came from keeping its candidate
+islands ≥ 15 sites behind the horizon: a surrogate for an area term the toy
+does not have. The exact Page curve stands (it is unitarity); the island
+claim is retracted; the island rule stays imported, and in 1+1 dimensions
+needs JT gravity's dilaton.
+
+<div align="center">
+<img src="films/cut.png" width="820" alt="The island formula, audited">
+
+<sub>*Left: exact region entropies against the derived distance, on the line
+early and departing as the hole radiates. Center: the exact Page curve
+(orange) against the island formula over all islands (green, flat), over
+part 24's candidates (gold), and from the derived geometry alone (blue).*</sub>
+</div>
+
+— [`cut.py`](cut.py)
+
 ---
 
 ## Every experiment
@@ -1030,7 +1094,7 @@ Right: the first law as geometry — δS against (1/4G) δd.*</sub>
 | 21 | `shear.py` | Can the surviving (tensor) gravity be built? | +/× ring patterns; silent monopole (exact); light bends 1.93× Newton (GR: 2) | 75s |
 | 22 | `firstlaw.py` | Does the entanglement first law yield Einstein's equation? | First law measured (0.98±0.04); holds for heat, not work; x² scaling = the z² Einstein profile (AdS₃) | 8s |
 | 23 | `horizon.py` | Do clocks, black holes, and Hawking radiation follow? | Dilation on GR curves (no fits); a frozen star that reflects; steady Hawking flux at 0.94×κ/2π, partners resolved, state pure | 37s |
-| 24 | `page.py` | Does an evaporating horizon obey the Page curve? | Exact entropy: rise, turnover, return to zero; flux-driven retreat; island formula tracks it to 0.5 nats with a measured 1/4G | 3m |
+| 24 | `page.py` | Does an evaporating horizon obey the Page curve? | Exact entropy: rise, turnover, return to zero; flux-driven retreat; island formula tracks it to 0.5 nats with a measured 1/4G — **corrected in parts 38–39**: the schedule was compressed 35×, and the island tracking depended on the candidate restriction | 3m |
 | 25 | `quench.py` | Does the first law hold in time? | Energy and entanglement share one light cone (2.00/2.01 vs v_F = 2); kernel/entropy = 1.030±0.004 at every slice | 10s |
 | 26 | `graviton.py` | What does the first law miss when the metric propagates? | Constraint holds on every slice; twin states with matched (e, p) slices and opposite shear diverge to 100% — the spin-2 datum the slice cannot see | 3m |
 | 27 | `knobs.py` | If every knob were tuned to observation, would the theory still predict? | Measured physics = 278 bits; a 3D binary engine holds 28 — tenfold overconstrained; freedom crosses the data between k = 4–5 (2D) and k = 2–3 (3D) | 1s |
@@ -1044,6 +1108,8 @@ Right: the first law as geometry — δS against (1/4G) δd.*</sub>
 | 35 | `singlet.py` | Can the installed singlet law be derived instead? | A quantum register with the Born rule as its only installed rule: the unchanged part-2 physicist measures \|S\| = 2.834 ± 0.037; E(δ) on −cos δ (rms 0.016); no-signaling a theorem (reduced states equal to 10⁻¹⁶) | 1m |
 | 36 | `born.py` | Can the Born rule be derived instead of installed? | Clicks from a thermal detector read from the engine's gas: P(click) linear in absorbed energy (slope 0.99); fringes from physics (r = 0.990); the seam measured — g² = 1.05 vs a photon's 0, Poisson counts — so what was installed was the quantum's indivisibility | 15s |
 | 37 | `rt.py` | Can the Ryu–Takayanagi dictionary be measured instead of installed? | The derived geometry is AdS₃ (1.989 ln r) / BTZ (rms 0.016 nats); every interval's entropy vs its endpoint distance is one line at slope c/6 = 1/4G (r = 0.99994); thermal entropy = horizon length/4G; δS = δd/4G under heat (1.04 ± 0.07) | 15s |
+| 38 | `budget.py` | What is the evaporating hole's energy budget, derived? | Excess energy above the flowing ground state 0.0106/site (dispersion = state); reservoir drains at the black-body rate (πT_H²/12 to 12%); lifetime ~6,900 ticks — part 24's schedule was compressed 35×, and its overtaking of the partners was the compression | 7m |
+| 39 | `cut.py` | Can the island formula run on the derived geometry — and does it hold at all? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — part 24's tracking was its candidate restriction; the exact Page curve stands | 5m |
 
 ## Quickstart
 
@@ -1075,6 +1141,8 @@ python3 massgap.py    # the wall diagonalized, and the charged excitation below 
 python3 singlet.py    # the installed singlet law removed: a quantum register instead
 python3 born.py       # the Born rule from a thermal detector, and the g2 seam
 python3 rt.py         # Ryu-Takayanagi measured: entropies are geodesic lengths in the derived geometry
+python3 budget.py     # the evaporating hole's energy budget, derived (and part 24's schedule audited)
+python3 cut.py        # the island formula audited: it fails in 1D without an area term
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1086,7 +1154,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, twenty-eight figures, an
+research report: abstract, claim taxonomy, thirty figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
@@ -1113,8 +1181,9 @@ is argued).
    system whose answer is known before being trusted. Several instruments in
    this program refused to run until their own validators passed.
 3. **Installed ≠ emergent** — where quantum statistics were installed rather
-   than derived, the code and paper say so plainly — and parts 35–37 begin
-   retiring that list by deriving its first entries.
+   than derived, the code and paper say so plainly — and parts 35–39 retire
+   entries from that list by deriving them — or, where a derivation fails,
+   say so and correct the earlier claim (parts 38–39 on part 24).
 
 <details>
 <summary><b>Repository layout</b></summary>
