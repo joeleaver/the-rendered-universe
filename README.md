@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-four runnable experiments on one hypothesis: the physical universe is
+**Forty-five runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1257,6 +1257,38 @@ recovery with no gate.*</sub>
 
 ---
 
+### 39 · Ryu–Takayanagi as a pairwise cut, and the pairwise share
+
+Is a region's entropy the minimal cut of the network whose edges carry the
+pairwise mutual information between sites — half the mutual information
+summed over the pairs the boundary separates (exact for Bell pairs)? On the
+2+1d critical lattice the derived geometry is hyperbolic first: −log I =
+4.33 ln r − 1.84 along a row, the chain's 2 ln r with the slope 2Δ (Δ = 1
+for the Dirac fermion, ½ for the chain). Then the cut: on the chain both S
+and the cut grow as ln ℓ, **S = 1.65 × cut**, ratio drifting 1.54 → 1.59
+over five doublings; in 2+1d both obey the area law, **S/cut = 1.58 → 1.77
+for squares, 1.66 for disks** — proportional, not equal, moving with size
+and shape; three quarters of the cut sits on nearest neighbours. So RT is
+*not* a pairwise cut and **the 2+1d dictionary stays imported**. The
+proportion is the finding: the **pairwise share** of the entropy is 0.63 in
+the chain's vacuum, 0.57 in the 2+1d vacuum, 0.63 → 0.005 as the chain is
+heated from T = 0 to 1, 1.00 in the transport pile, 0.00 in the scrambled
+register. Postulate 2's mutual-information readout works in proportion to
+it — the measured form of stop 37's restatement.
+
+<div align="center">
+<img src="films/share.png" width="820" alt="The pairwise cut and the pairwise share">
+
+<sub>*Left: the 2+1d vacuum's derived geometry against ln r. Center: entropy
+against the pairwise cut, chain and 2+1d — proportional, not equal. Right:
+the pairwise share against temperature, with the vacuum, the Bell-pair pile,
+and the scrambled register marked.*</sub>
+</div>
+
+— [`share.py`](share.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1313,6 +1345,7 @@ recovery with no gate.*</sub>
 | 42 | `wiring.py` | Does the same fixed rule on a hidden wiring scramble fast — and what does the rendered line show? | Line: delay 0.50 H + 2; 6-regular wiring: flat 4–6 emissions (0.5 log₂ H + 1.3), 22× faster at H = 256; hypercube slower than the line (A² ∝ I over GF(2)); apparent rendered speed 26 — the doors' anomaly from a black hole; non-Clifford control agrees | 4m |
 | 43 | `causal.py` | Which derived geometry survives a scrambled interior? | Scored on a hidden wiring: mutual information 0/93 edges, a local watcher 0/93, the echo light cone 93/93; a poke inside is visible only to the radiation holding the poked qubit (+1: 75%, +3: always) — postulate 2 restated as causal structure | 2s |
 | 44 | `nogate.py` | Is the Hawking-pair gate needed? | No: with the horizon qubit simply leaving, the fractal rule gives the triangle one emission late; from a cluster vacuum the static rule radiates one bit forever (part 23's horizon), transport the exact triangle; recovery, pairwise blindness and \|cut − S\| = 0 unchanged | 2m |
+| 45 | `share.py` | Is Ryu–Takayanagi a pairwise minimal cut in 2+1 dimensions? | No — proportional only: S = 1.65 × cut on the chain, 1.6–1.8 × in 2+1d, drifting with size and shape; the 2+1d vacuum's derived geometry is hyperbolic (4.3 ln r); the pairwise share of entropy is 0.6 in a vacuum, 0.005 hot, 1 for Bell pairs, 0 scrambled | 5s |
 
 ## Quickstart
 
@@ -1351,6 +1384,7 @@ python3 qca.py        # the same curve from a fixed rule: a Clifford cellular au
 python3 wiring.py     # fast scrambling from a hidden wiring: the chart, seen from a black hole
 python3 causal.py     # which geometry survives scrambling: the echo reads the wiring, mutual information does not
 python3 nogate.py     # the Hawking-pair gate removed: the rule itself is the pair creation
+python3 share.py      # RT as a pairwise cut (proportional only), and the pairwise share of entanglement
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1362,7 +1396,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-five figures, an
+research report: abstract, claim taxonomy, thirty-six figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
