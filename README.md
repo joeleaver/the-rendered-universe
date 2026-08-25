@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Thirty-six runnable experiments on one hypothesis: the physical universe is
+**Thirty-seven runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -966,6 +966,33 @@ g² = 1 against a photon's 0.*</sub>
 
 — [`born.py`](born.py) · [`render/detector.py`](render/detector.py)
 
+### 31 · Ryu–Takayanagi, measured
+
+Parts 22–28 read bulk geometry off the chain through the Ryu–Takayanagi
+dictionary — installed. Part 37 measures it. Postulate 2 already defines a
+geometry, d = −log I, and on the critical chain that geometry and the interval
+entropies are two observables of one state. The derived distance grows as
+**1.989 ln r** in the vacuum (the AdS₃ geodesic: 2 ln r) and follows the BTZ
+geodesic when warm (rms 0.016 nats; large-r slopes match 2πT/v to three
+decimals). Then the dictionary itself: the entropy of every interval against the
+derived distance between its endpoints, fourteen lengths at five temperatures,
+is **one line, slope 0.1656** — c/6 with c = 0.994 measured independently, i.e.
+Brown–Henneaux's 1/4G. The thermal entropy density is the horizon length over
+4G (0.0104 vs 0.0105), and warming the chain changes every interval's entropy
+by 1/4G times the change in its endpoint distance (1.04 ± 0.07; landscape 1.013,
+r = 1.0000). Entropies are geodesic lengths in a geometry nobody drew.
+
+<div align="center">
+<img src="films/rt.png" width="820" alt="Ryu-Takayanagi, measured">
+
+<sub>*Left: derived distance against separation — 2 ln r in the vacuum, BTZ
+when warm, linear beyond the horizon depth. Center: every interval's entropy
+against its endpoint distance, all temperatures on one line of slope c/6.
+Right: the first law as geometry — δS against (1/4G) δd.*</sub>
+</div>
+
+— [`rt.py`](rt.py)
+
 ---
 
 ## Every experiment
@@ -1016,6 +1043,7 @@ g² = 1 against a photon's 0.*</sub>
 | 34 | `massgap.py` | What is the lowest excitation of the chiral model — and does the gap survive scaling? | The wall itself diagonalized exactly (L = 6, 237,400 states, gap 1.4203); the true first excitation is **charged** (0.85 at L = 6, below the neutral gap) and was invisible to every sector-pinned instrument; Fermi step erodes 1 → 0.49 without closing | 2m |
 | 35 | `singlet.py` | Can the installed singlet law be derived instead? | A quantum register with the Born rule as its only installed rule: the unchanged part-2 physicist measures \|S\| = 2.834 ± 0.037; E(δ) on −cos δ (rms 0.016); no-signaling a theorem (reduced states equal to 10⁻¹⁶) | 1m |
 | 36 | `born.py` | Can the Born rule be derived instead of installed? | Clicks from a thermal detector read from the engine's gas: P(click) linear in absorbed energy (slope 0.99); fringes from physics (r = 0.990); the seam measured — g² = 1.05 vs a photon's 0, Poisson counts — so what was installed was the quantum's indivisibility | 15s |
+| 37 | `rt.py` | Can the Ryu–Takayanagi dictionary be measured instead of installed? | The derived geometry is AdS₃ (1.989 ln r) / BTZ (rms 0.016 nats); every interval's entropy vs its endpoint distance is one line at slope c/6 = 1/4G (r = 0.99994); thermal entropy = horizon length/4G; δS = δd/4G under heat (1.04 ± 0.07) | 15s |
 
 ## Quickstart
 
@@ -1046,6 +1074,7 @@ python3 smg.py        # mass from interactions alone, confirmed two ways
 python3 massgap.py    # the wall diagonalized, and the charged excitation below the gap
 python3 singlet.py    # the installed singlet law removed: a quantum register instead
 python3 born.py       # the Born rule from a thermal detector, and the g2 seam
+python3 rt.py         # Ryu-Takayanagi measured: entropies are geodesic lengths in the derived geometry
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1057,7 +1086,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, twenty-seven figures, an
+research report: abstract, claim taxonomy, twenty-eight figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
@@ -1084,7 +1113,7 @@ is argued).
    system whose answer is known before being trusted. Several instruments in
    this program refused to run until their own validators passed.
 3. **Installed ≠ emergent** — where quantum statistics were installed rather
-   than derived, the code and paper say so plainly — and parts 35–36 begin
+   than derived, the code and paper say so plainly — and parts 35–37 begin
    retiring that list by deriving its first entries.
 
 <details>
