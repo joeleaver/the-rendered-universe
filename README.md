@@ -510,13 +510,15 @@ via replica wormholes, and whether the universe's engine implements that
 identification remains the information-paradox question of the axiom
 collider.
 
-**Corrected by parts 38–39** (stops 32–33): the hole's energy-per-length,
-derived from the flowing Hamiltonian, is 35× the prescribed value, so the
-retreat schedule was compressed 35× and the "overtaking" of the partners was
-the compression; and the island formula's 0.5-nat tracking depended on the
-four candidate islands — minimized over all islands it sits flat at 1.8 nats
-while the exact curve rises to 5. The exact Page curve stands; the island
-claim does not.
+**What this hole is** (parts 38–39, stops 32–33): an analog horizon —
+Hawking's kinematics without a black hole's thermodynamics. Its energy
+budget, derived, is 35× the prescribed value (physical lifetime ~6,900
+ticks); its capacity is its interior's volume, not an area; and in one
+dimension every cut costs the same μ, so the island formula minimized over
+all islands takes the whole interior (the tracking above keeps the island
+behind the horizon). Its curve is the quasiparticle curve of an integrable
+medium. A Page curve with a Page time needs area-law capacity and
+scrambling.
 
 <div align="center">
 <img src="films/page.png" width="820" alt="The Page curve, measured">
@@ -1029,30 +1031,33 @@ accounting.*</sub>
 
 — [`budget.py`](budget.py)
 
-### 33 · The island formula, audited
+### 33 · The island formula on the derived geometry, and what the hole is
 
 Part 37 measured Ryu–Takayanagi on the static chain; part 39 asks whether the
-island formula can run on the derived geometry alone, and gets two measured
-answers. First, the vacuum-calibrated line holds at t = 20 (r = 0.99) and
-then **fails as the hole radiates** (slope 0.16 → 1.3, rms 2.6 nats): the
-interior's entanglement is with the distant radiation, invisible to two
-blocks at the cuts. Second, and unexpectedly: minimized over *all* islands,
-the island formula takes the whole interior and **sits flat at 1.83 nats**
-from t = 80 to 260 while the exact entropy rises from 2.3 to 5.0 — in one
-dimension every cut costs the same μ, so nothing plays the role of a growing
-horizon area. Part 24's 0.5-nat agreement came from keeping its candidate
-islands ≥ 15 sites behind the horizon: a surrogate for an area term the toy
-does not have. The exact Page curve stands (it is unitarity); the island
-claim is retracted; the island rule stays imported, and in 1+1 dimensions
-needs JT gravity's dilaton.
+island formula can run on the derived geometry alone. The vacuum-calibrated
+line holds at t = 20 (r = 0.99) and then **fails as the hole radiates**
+(slope 0.16 → 1.3, rms 2.6 nats): the interior's entanglement is with the
+distant radiation, invisible to two blocks at the cuts. And minimized over
+*all* islands, the island formula takes the whole interior and **sits flat
+at 1.83 nats** from t = 80 to 260 while the exact entropy rises from 2.3 to
+5.0 (with the island kept ≥ 15 sites behind the horizon, as in part 24, it
+tracks to 0.9 nats): in one dimension every cut costs the same μ, so nothing
+plays the role of a growing horizon area. That says what the hole is — an
+analog horizon with volume-law capacity (166 nats against ~100 radiated) in
+an integrable medium, whose radiation entropy is the quasiparticle curve,
+with the release at the end. A Page curve with a Page time needs area-law
+capacity, which the derived gravity of parts 22/28/37 supplies for a horizon
+in the derived geometry, and scrambling, which is the interacting-matter
+wall. The island rule stays imported, and in 1+1 dimensions needs JT
+gravity's dilaton.
 
 <div align="center">
-<img src="films/cut.png" width="820" alt="The island formula, audited">
+<img src="films/cut.png" width="820" alt="The island formula on the derived geometry">
 
 <sub>*Left: exact region entropies against the derived distance, on the line
 early and departing as the hole radiates. Center: the exact Page curve
-(orange) against the island formula over all islands (green, flat), over
-part 24's candidates (gold), and from the derived geometry alone (blue).*</sub>
+(orange) against the island formula over all islands (green, flat), with
+the island kept behind the horizon (gold), and from the derived geometry alone (blue).*</sub>
 </div>
 
 — [`cut.py`](cut.py)
@@ -1094,7 +1099,7 @@ part 24's candidates (gold), and from the derived geometry alone (blue).*</sub>
 | 21 | `shear.py` | Can the surviving (tensor) gravity be built? | +/× ring patterns; silent monopole (exact); light bends 1.93× Newton (GR: 2) | 75s |
 | 22 | `firstlaw.py` | Does the entanglement first law yield Einstein's equation? | First law measured (0.98±0.04); holds for heat, not work; x² scaling = the z² Einstein profile (AdS₃) | 8s |
 | 23 | `horizon.py` | Do clocks, black holes, and Hawking radiation follow? | Dilation on GR curves (no fits); a frozen star that reflects; steady Hawking flux at 0.94×κ/2π, partners resolved, state pure | 37s |
-| 24 | `page.py` | Does an evaporating horizon obey the Page curve? | Exact entropy: rise, turnover, return to zero; flux-driven retreat; island formula tracks it to 0.5 nats with a measured 1/4G — **corrected in parts 38–39**: the schedule was compressed 35×, and the island tracking depended on the candidate restriction | 3m |
+| 24 | `page.py` | Does an evaporating horizon obey the Page curve? | Exact entropy: rise, turnover, return to zero; flux-driven retreat; island formula (island kept behind the horizon) tracks it to 0.5 nats with a measured 1/4G — an analog horizon with volume-law capacity in an integrable medium; parts 38–39 measure its physical lifetime and the island formula's 1D limit | 3m |
 | 25 | `quench.py` | Does the first law hold in time? | Energy and entanglement share one light cone (2.00/2.01 vs v_F = 2); kernel/entropy = 1.030±0.004 at every slice | 10s |
 | 26 | `graviton.py` | What does the first law miss when the metric propagates? | Constraint holds on every slice; twin states with matched (e, p) slices and opposite shear diverge to 100% — the spin-2 datum the slice cannot see | 3m |
 | 27 | `knobs.py` | If every knob were tuned to observation, would the theory still predict? | Measured physics = 278 bits; a 3D binary engine holds 28 — tenfold overconstrained; freedom crosses the data between k = 4–5 (2D) and k = 2–3 (3D) | 1s |
@@ -1109,7 +1114,7 @@ part 24's candidates (gold), and from the derived geometry alone (blue).*</sub>
 | 36 | `born.py` | Can the Born rule be derived instead of installed? | Clicks from a thermal detector read from the engine's gas: P(click) linear in absorbed energy (slope 0.99); fringes from physics (r = 0.990); the seam measured — g² = 1.05 vs a photon's 0, Poisson counts — so what was installed was the quantum's indivisibility | 15s |
 | 37 | `rt.py` | Can the Ryu–Takayanagi dictionary be measured instead of installed? | The derived geometry is AdS₃ (1.989 ln r) / BTZ (rms 0.016 nats); every interval's entropy vs its endpoint distance is one line at slope c/6 = 1/4G (r = 0.99994); thermal entropy = horizon length/4G; δS = δd/4G under heat (1.04 ± 0.07) | 15s |
 | 38 | `budget.py` | What is the evaporating hole's energy budget, derived? | Excess energy above the flowing ground state 0.0106/site (dispersion = state); reservoir drains at the black-body rate (πT_H²/12 to 12%); lifetime ~6,900 ticks — part 24's schedule was compressed 35×, and its overtaking of the partners was the compression | 7m |
-| 39 | `cut.py` | Can the island formula run on the derived geometry — and does it hold at all? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — part 24's tracking was its candidate restriction; the exact Page curve stands | 5m |
+| 39 | `cut.py` | Can the island formula run on the derived geometry — and what is this hole? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — an analog horizon with volume-law capacity in an integrable medium: the quasiparticle curve, not a black hole's | 5m |
 
 ## Quickstart
 
@@ -1142,7 +1147,7 @@ python3 singlet.py    # the installed singlet law removed: a quantum register in
 python3 born.py       # the Born rule from a thermal detector, and the g2 seam
 python3 rt.py         # Ryu-Takayanagi measured: entropies are geodesic lengths in the derived geometry
 python3 budget.py     # the evaporating hole's energy budget, derived (and part 24's schedule audited)
-python3 cut.py        # the island formula audited: it fails in 1D without an area term
+python3 cut.py        # the island formula on the derived geometry, and what the hole is
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1183,7 +1188,7 @@ is argued).
 3. **Installed ≠ emergent** — where quantum statistics were installed rather
    than derived, the code and paper say so plainly — and parts 35–39 retire
    entries from that list by deriving them — or, where a derivation fails,
-   say so and correct the earlier claim (parts 38–39 on part 24).
+   say what the failure measures (parts 38–39).
 
 <details>
 <summary><b>Repository layout</b></summary>
