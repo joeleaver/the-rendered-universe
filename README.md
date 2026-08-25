@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-two runnable experiments on one hypothesis: the physical universe is
+**Forty-three runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1188,6 +1188,43 @@ twelve-qubit non-Clifford control.*</sub>
 
 ---
 
+### 37 · Which geometry survives scrambling
+
+Stop 5 derived geometry two ways — causal (poke, then time the arrival)
+and from entanglement (postulate 2: distance = −log of the mutual
+information). Part 43 takes part 42's hole, whose interior has a hidden
+wiring and so an answer key, and scores every reading on recovering it. In
+a Clifford register a poke is a Pauli and flips only stabilizer signs, so
+"who can see a poke" is exact linear algebra over GF(2). Results at the
+drop (64 interior qubits): pairwise mutual information recovers **0 of 93
+edges**; a poke watched by single sites recovers 0 (no site is locally pure
+— an entangling rule removes the last pure site two layers after |0…0⟩);
+a poke watched by an **echo** — the light cone of the spread operator,
+the commutator computed exactly — recovers **93 of 93** (and 63 of 63 on
+the line); the radiation as a block sees the speed (4 vs 34 emissions) and
+no map. Who sees a poke inside: nobody inside short of holding the whole
+interior; the radiation alone never (no signaling); the radiation plus the
+poked qubit and one more, three times in four; plus three more, always —
+the entanglement wedge, measured. On the wiring the causal ball grows
+1 → 4 → 10 → 21 → 35 sites per layer (no finite dimension) and sites 61
+apart on the rendered line are causal neighbours. **Postulate 2 restated:
+distance is causal structure; mutual information is its readout where
+correlations are pairwise** — which is where stops 5–31's geometries were
+derived.
+
+<div align="center">
+<img src="films/causal.png" width="820" alt="Which geometry survives scrambling">
+
+<sub>*Top: the hidden wiring (the answer key) and what each reading
+recovers — mutual information (nothing), a local watcher (nothing), an echo
+(all of it). Bottom: locally pure sites vanishing under the rule; who can
+see a poke inside; the causal ball on the line and on the wiring.*</sub>
+</div>
+
+— [`causal.py`](causal.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1242,6 +1279,7 @@ twelve-qubit non-Clifford control.*</sub>
 | 40 | `scramble.py` | Can the Page curve be produced without installing it — and does it reveal the interior? | Clifford register, exact entropies: transport and scrambling give the same triangle; a message returns at the Page time (scrambled) or at its turn in the pile (transport); pairwise MI is blind to a scrambled interior; the circuit's minimal cut equals the entropy and past N/2 goes around the interior — the island as a cut | 1m |
 | 41 | `qca.py` | Can a fixed local rule — a Clifford cellular automaton — do what random gates did? | Trace of the rule decides (periodic / glider / fractal): all 11 fractal rules give the black-hole curve with no random number drawn; all 3 glider rules a half-transparent hole; the fractal rule stores at one layer per emission | 5m |
 | 42 | `wiring.py` | Does the same fixed rule on a hidden wiring scramble fast — and what does the rendered line show? | Line: delay 0.50 H + 2; 6-regular wiring: flat 4–6 emissions (0.5 log₂ H + 1.3), 22× faster at H = 256; hypercube slower than the line (A² ∝ I over GF(2)); apparent rendered speed 26 — the doors' anomaly from a black hole; non-Clifford control agrees | 4m |
+| 43 | `causal.py` | Which derived geometry survives a scrambled interior? | Scored on a hidden wiring: mutual information 0/93 edges, a local watcher 0/93, the echo light cone 93/93; a poke inside is visible only to the radiation holding the poked qubit (+1: 75%, +3: always) — postulate 2 restated as causal structure | 2s |
 
 ## Quickstart
 
@@ -1278,6 +1316,7 @@ python3 cut.py        # the island formula on the derived geometry, and what the
 python3 scramble.py   # the Page curve from a scrambling register, and the island as a cut
 python3 qca.py        # the same curve from a fixed rule: a Clifford cellular automaton, classified by its trace
 python3 wiring.py     # fast scrambling from a hidden wiring: the chart, seen from a black hole
+python3 causal.py     # which geometry survives scrambling: the echo reads the wiring, mutual information does not
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1289,7 +1328,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-three figures, an
+research report: abstract, claim taxonomy, thirty-four figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
