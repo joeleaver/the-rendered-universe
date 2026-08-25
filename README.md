@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-three runnable experiments on one hypothesis: the physical universe is
+**Forty-four runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1225,6 +1225,38 @@ see a poke inside; the causal ball on the line and on the wiring.*</sub>
 
 ---
 
+### 38 · Emission from the rule, not from a gate
+
+Parts 40–43 made every Hawking pair by hand (H on the horizon qubit, CNOT
+into its neighbour) before the qubit left. Part 44 removes the gate: the
+horizon qubit just leaves. From |0…0⟩ under the fractal rule the curve is
+**the Page triangle one emission late** (the first qubit leaves in |0⟩;
+deficit 0.50 bits at L = 16, two emissions late at L = 1). From a vacuum
+with a bit across every cut (the cluster state), still with no gate, the
+three interiors of part 40 return: static → **one bit, flat, forever** —
+part 23's non-shrinking horizon in four lines; transport (the emitted
+qubit's neighbour as its partner, carried to the pile) → the exact
+triangle; fractal → the triangle to 0.02 bits. The whole battery holds with
+no gate anywhere: message recovery at 61 (early) and 94 (late), no pairwise
+wormhole, **|cut − S| = 0** over 112,000 nodes, the island cut past N/2.
+Pair creation was the rule's own entangling of the boundary qubit before it
+left — in part 23 the vacuum's entanglement split by the flow, here the
+rule's. The register's installed list is now: a finite register, one local
+rule, a boundary where qubits leave.
+
+<div align="center">
+<img src="films/nogate.png" width="820" alt="Emission without a gate">
+
+<sub>*Left: no gate, from |0…0⟩ — the fractal rule at L = 16 and L = 1
+against the gated hole, with the circuit's cut. Center: from the cluster
+vacuum — static (one bit forever), transport, fractal. Right: message
+recovery with no gate.*</sub>
+</div>
+
+— [`nogate.py`](nogate.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1280,6 +1312,7 @@ see a poke inside; the causal ball on the line and on the wiring.*</sub>
 | 41 | `qca.py` | Can a fixed local rule — a Clifford cellular automaton — do what random gates did? | Trace of the rule decides (periodic / glider / fractal): all 11 fractal rules give the black-hole curve with no random number drawn; all 3 glider rules a half-transparent hole; the fractal rule stores at one layer per emission | 5m |
 | 42 | `wiring.py` | Does the same fixed rule on a hidden wiring scramble fast — and what does the rendered line show? | Line: delay 0.50 H + 2; 6-regular wiring: flat 4–6 emissions (0.5 log₂ H + 1.3), 22× faster at H = 256; hypercube slower than the line (A² ∝ I over GF(2)); apparent rendered speed 26 — the doors' anomaly from a black hole; non-Clifford control agrees | 4m |
 | 43 | `causal.py` | Which derived geometry survives a scrambled interior? | Scored on a hidden wiring: mutual information 0/93 edges, a local watcher 0/93, the echo light cone 93/93; a poke inside is visible only to the radiation holding the poked qubit (+1: 75%, +3: always) — postulate 2 restated as causal structure | 2s |
+| 44 | `nogate.py` | Is the Hawking-pair gate needed? | No: with the horizon qubit simply leaving, the fractal rule gives the triangle one emission late; from a cluster vacuum the static rule radiates one bit forever (part 23's horizon), transport the exact triangle; recovery, pairwise blindness and \|cut − S\| = 0 unchanged | 2m |
 
 ## Quickstart
 
@@ -1317,6 +1350,7 @@ python3 scramble.py   # the Page curve from a scrambling register, and the islan
 python3 qca.py        # the same curve from a fixed rule: a Clifford cellular automaton, classified by its trace
 python3 wiring.py     # fast scrambling from a hidden wiring: the chart, seen from a black hole
 python3 causal.py     # which geometry survives scrambling: the echo reads the wiring, mutual information does not
+python3 nogate.py     # the Hawking-pair gate removed: the rule itself is the pair creation
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1328,7 +1362,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-four figures, an
+research report: abstract, claim taxonomy, thirty-five figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
