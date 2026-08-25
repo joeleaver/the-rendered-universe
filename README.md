@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty runnable experiments on one hypothesis: the physical universe is
+**Forty-one runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1110,6 +1110,43 @@ nothing in the scrambled hole. Bottom right: the minimal cut in the circuit
 
 ---
 
+### 35 · A fixed rule instead of random gates
+
+Randomness is not a rule. Part 41 replaces part 40's random Cliffords with a
+Clifford cellular automaton — deterministic, local, reversible,
+translation-invariant, the quantum counterpart of part 1's Critters. Each
+rule is one diagonal layer (CZ at a set of ranges, optionally S) then H on
+every site; its symplectic matrix over F₂[u, 1/u] is [[f, 1], [1, 0]], and
+Cayley–Hamilton sorts every rule by its trace f alone: constant → periodic;
+u^c + u^−c → **glider** (a Pauli that moves rigidly at speed c; CZ-then-H is
+one, its glider XZ on adjacent sites); anything else → **fractal**. In the
+hole, class decides without exception across all sixteen rules with ranges
+up to three: **every fractal rule gives the black-hole curve** — the Page
+triangle to ≤ 0.02 bits, an early message recovered at the Page time
+(57–62), no pairwise wormhole, the circuit's cut saturated — with no random
+number drawn anywhere; every glider rule gives a half-transparent hole
+(33–43 bits stored, messages leaking out in halves, the cut not saturated);
+the periodic rules store nothing. And the fractal rule stores at *one*
+layer per emission (1.5 bits below the triangle), where random gates lost
+15 and transport lost everything: CZ on every bond every layer spreads at
+the circuit's speed of light. Installed: the finite register and one rule
+of sixteen. Not installed: the curve, any schedule, the island rule, or
+randomness.
+
+<div align="center">
+<img src="films/qca.png" width="820" alt="A fixed rule's hole">
+
+<sub>*Top: a Pauli under a periodic, a glider, and a fractal rule — a dot, a
+moving line, a self-similar pattern. Middle: the radiation entropy and the
+circuit's cut for each class; Hayden–Preskill; and the census of sixteen
+rules, class against behaviour. Bottom: the fixed rule against the interior
+clock.*</sub>
+</div>
+
+— [`qca.py`](qca.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1162,6 +1199,7 @@ nothing in the scrambled hole. Bottom right: the minimal cut in the circuit
 | 38 | `budget.py` | What is the evaporating hole's energy budget, derived? | Excess energy above the flowing ground state 0.0106/site (dispersion = state); reservoir drains at the black-body rate (πT_H²/12 to 12%); lifetime ~6,900 ticks — part 24's schedule was compressed 35×, and its overtaking of the partners was the compression | 7m |
 | 39 | `cut.py` | Can the island formula run on the derived geometry — and what is this hole? | The RT line fails inside a radiating horizon (rms 2.6 nats); minimized over all islands the formula sits flat at 1.83 nats while the exact curve rises to 5.0 — an analog horizon with volume-law capacity in an integrable medium: the quasiparticle curve, not a black hole's | 5m |
 | 40 | `scramble.py` | Can the Page curve be produced without installing it — and does it reveal the interior? | Clifford register, exact entropies: transport and scrambling give the same triangle; a message returns at the Page time (scrambled) or at its turn in the pile (transport); pairwise MI is blind to a scrambled interior; the circuit's minimal cut equals the entropy and past N/2 goes around the interior — the island as a cut | 1m |
+| 41 | `qca.py` | Can a fixed local rule — a Clifford cellular automaton — do what random gates did? | Trace of the rule decides (periodic / glider / fractal): all 11 fractal rules give the black-hole curve with no random number drawn; all 3 glider rules a half-transparent hole; the fractal rule stores at one layer per emission | 5m |
 
 ## Quickstart
 
@@ -1196,6 +1234,7 @@ python3 rt.py         # Ryu-Takayanagi measured: entropies are geodesic lengths 
 python3 budget.py     # the evaporating hole's energy budget, derived (and part 24's schedule audited)
 python3 cut.py        # the island formula on the derived geometry, and what the hole is
 python3 scramble.py   # the Page curve from a scrambling register, and the island as a cut
+python3 qca.py        # the same curve from a fixed rule: a Clifford cellular automaton, classified by its trace
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1207,7 +1246,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-one figures, an
+research report: abstract, claim taxonomy, thirty-two figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
