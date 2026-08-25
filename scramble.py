@@ -293,7 +293,9 @@ class Hole:
 def run(rule, L, seed=0, message_at=None, pairs_at=None, cut_at=()):
     """Evaporate one hole. Returns S_rad(k) in bits after k emissions,
     and optionally MI(reference : radiation)(k), a pairwise MI map at
-    one snapshot, and minimal cuts at chosen snapshots."""
+    one snapshot, and minimal cuts at chosen snapshots. `rule` is
+    'static', 'transport', 'scramble', or a callable rule(H, layer)
+    applying one interior layer (part 41's automata)."""
     rng = np.random.default_rng(seed)
     H = Hole()
     M, R0 = N, N + 1
@@ -310,12 +312,14 @@ def run(rule, L, seed=0, message_at=None, pairs_at=None, cut_at=()):
         if message_at is not None and k == message_at:
             H.hole.append(M)
             H.stored.add(len(H.hole) - 1)
-        for _ in range(L):
+        for layer in range(L):
             if rule == 'transport':
                 H.transport_layer()
             elif rule == 'scramble':
                 H.scramble_layer(parity, rng)
                 parity ^= 1
+            elif callable(rule):
+                rule(H, layer)
         S.append(entropy_bits(H.tab, H.rad))
         if message_at is not None:
             MI.append(mutual_bits(H.tab, [R0], H.rad))
