@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Thirty-four runnable experiments on one hypothesis: the physical universe is
+**Thirty-five runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -915,6 +915,29 @@ eroding without closing.*</sub>
 
 — [`massgap.py`](massgap.py)
 
+### 29 · The singlet, derived
+
+Part 2's honest box said it: the singlet law was installed, and no-signaling
+was engineered into it. Part 35 removes the formula. The deep sector becomes a
+quantum register — two qubits prepared in the singlet by local gates, analyzers
+as rotations, readout by the Born rule that part 11 derived from branch-swap
+symmetry. The physicist's part-2 code runs **unchanged** on the new engine and
+measures **|S| = 2.834 ± 0.037** (part 2: 2.837); the full correlation curve
+sits on −cos δ (rms 0.016); and no-signaling is now a theorem — the reduced
+state of either end under the two far settings differs by 10⁻¹⁶. The first
+entry on the paper's list of installed components, derived.
+
+<div align="center">
+<img src="films/singlet.png" width="820" alt="The singlet, derived">
+
+<sub>*Left: E(δ) measured from screen flashes against −cos δ, with the separable
+control at half amplitude and Bell's deterministic model (part 2's control) for
+comparison. Center: |S| against the analyzer offset — above the bound across the
+band, at the bound at 0° and 90°, peak 2.85 at 45°. Right: the marginal audit.*</sub>
+</div>
+
+— [`singlet.py`](singlet.py) · [`engine/qdeep.py`](engine/qdeep.py)
+
 ---
 
 ## Every experiment
@@ -963,6 +986,7 @@ eroding without closing.*</sub>
 | 32 | `dmrg.py` | Can the program cross the exact-diagonalization wall? | MPS engine validated to 4 decimals; Schwinger sequences to N = 40 bracket e/√π; the chiral 3450 solved exactly at small size (unique symmetric gap 1.83); full size priced at χ = 16,384 | 15s |
 | 33 | `smg.py` | Can one-handed matter be given mass with every mass term forbidden? | Interacting gap 1.83 exceeds the free 1.66 with all bilinear masses charge-forbidden — mass from interactions alone, agreed to six decimals by a tensor backend and exact diagonalization | 2m |
 | 34 | `massgap.py` | What is the lowest excitation of the chiral model — and does the gap survive scaling? | The wall itself diagonalized exactly (L = 6, 237,400 states, gap 1.4203); the true first excitation is **charged** (0.85 at L = 6, below the neutral gap) and was invisible to every sector-pinned instrument; Fermi step erodes 1 → 0.49 without closing | 2m |
+| 35 | `singlet.py` | Can the installed singlet law be derived instead? | A quantum register with the Born rule as its only installed rule: the unchanged part-2 physicist measures \|S\| = 2.834 ± 0.037; E(δ) on −cos δ (rms 0.016); no-signaling a theorem (reduced states equal to 10⁻¹⁶) | 1m |
 
 ## Quickstart
 
@@ -991,6 +1015,7 @@ python3 thooft.py     # the gamble: the anomaly decides, measured exhaustively
 python3 dmrg.py       # the tensor engine, validated against every exact answer
 python3 smg.py        # mass from interactions alone, confirmed two ways
 python3 massgap.py    # the wall diagonalized, and the charged excitation below the gap
+python3 singlet.py    # the installed singlet law removed: a quantum register instead
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1002,7 +1027,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, twenty-five figures, an
+research report: abstract, claim taxonomy, twenty-six figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
@@ -1029,14 +1054,16 @@ is argued).
    system whose answer is known before being trusted. Several instruments in
    this program refused to run until their own validators passed.
 3. **Installed ≠ emergent** — where quantum statistics were installed rather
-   than derived, the code and paper say so plainly.
+   than derived, the code and paper say so plainly — and part 35 begins
+   retiring that list by deriving its first entry.
 
 <details>
 <summary><b>Repository layout</b></summary>
 
 ```
 engine/       the mechanism: reversible block CA (any k-state rule), scalar
-              field dynamics, deep matter — knows nothing about screens
+              field dynamics, deep matter (an installed law, then a quantum
+              register) — knows nothing about screens
 render/       the chart: engine → screen projection (identity almost
               everywhere, and that "almost" is the whole story)
 physicist/    the observer: forbidden by tests/test_firewall.py from
