@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-five runnable experiments on one hypothesis: the physical universe is
+**Forty-six runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1289,6 +1289,37 @@ and the scrambled register marked.*</sub>
 
 ---
 
+### 40 · The corner term: RT's universal content in 2+1 dimensions
+
+In 2+1 dimensions a region with a sharp corner of angle θ has S = B·(perimeter/δ)
+− a(θ) ln(perimeter/δ) + …: B is non-universal, a(θ) is universal and
+theory-dependent, and the RT minimal surface in AdS₄ predicts its own. On the
+π-flux lattice (two Dirac cones), with correlations on an effectively infinite
+lattice from the Bloch projector (checked against a real-space torus to 10⁻¹⁴)
+and the corner isolated by Casini–Huerta's two overlapping rectangles (the
+perimeters cancel exactly, eight π/2 corners remain), **a(π/2) = 0.02326 per
+Dirac fermion against the reference 0.02329** (Casini–Huerta–Leitao; Helmes et
+al.) — a 0.1% difference, the estimators spread over 3%. Normalized by C_T: **1.224 here, 1.222
+for Einstein gravity, 1.226 for the free fermion, 1.234 for the pairwise
+(extensive-mutual-information) model**, 1.245 for the free scalar. The
+dictionary's universal content is reproduced at the percent level — and at
+this angle the corner cannot tell a holographic vacuum from a free or a
+pairwise one, since they differ by a third of a percent (Bueno–Myers–Witczak-
+Krempa's near-universality). What stays imported in 2+1d is the non-universal
+area term B = 0.307, where the pairwise cut fell short.
+
+<div align="center">
+<img src="films/corner.png" width="820" alt="The corner term">
+
+<sub>*Left: the corner combination against ln a — slope 8 a(π/2). Center: the
+coefficient from successive doublings, extrapolated, against the reference.
+Right: a(π/2)/C_T for this lattice and the reference theories.*</sub>
+</div>
+
+— [`corner.py`](corner.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1346,6 +1377,7 @@ and the scrambled register marked.*</sub>
 | 43 | `causal.py` | Which derived geometry survives a scrambled interior? | Scored on a hidden wiring: mutual information 0/93 edges, a local watcher 0/93, the echo light cone 93/93; a poke inside is visible only to the radiation holding the poked qubit (+1: 75%, +3: always) — postulate 2 restated as causal structure | 2s |
 | 44 | `nogate.py` | Is the Hawking-pair gate needed? | No: with the horizon qubit simply leaving, the fractal rule gives the triangle one emission late; from a cluster vacuum the static rule radiates one bit forever (part 23's horizon), transport the exact triangle; recovery, pairwise blindness and \|cut − S\| = 0 unchanged | 2m |
 | 45 | `share.py` | Is Ryu–Takayanagi a pairwise minimal cut in 2+1 dimensions? | No — proportional only: S = 1.65 × cut on the chain, 1.6–1.8 × in 2+1d, drifting with size and shape; the 2+1d vacuum's derived geometry is hyperbolic (4.3 ln r); the pairwise share of entropy is 0.6 in a vacuum, 0.005 hot, 1 for Bell pairs, 0 scrambled | 5s |
+| 46 | `corner.py` | Does the 2+1d vacuum reproduce RT's universal content — the corner term? | a(π/2) = 0.02326 per Dirac fermion vs 0.02329 (reference); a/C_T = 1.224 vs 1.222 (Einstein), 1.226 (Dirac), 1.234 (pairwise model): reproduced at the percent level, and blind to holography-vs-free at this angle by near-universality | 10m |
 
 ## Quickstart
 
@@ -1385,6 +1417,7 @@ python3 wiring.py     # fast scrambling from a hidden wiring: the chart, seen fr
 python3 causal.py     # which geometry survives scrambling: the echo reads the wiring, mutual information does not
 python3 nogate.py     # the Hawking-pair gate removed: the rule itself is the pair creation
 python3 share.py      # RT as a pairwise cut (proportional only), and the pairwise share of entanglement
+python3 corner.py     # the corner term: RT's universal content in 2+1 dimensions, measured on the lattice
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1396,7 +1429,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-six figures, an
+research report: abstract, claim taxonomy, thirty-seven figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
