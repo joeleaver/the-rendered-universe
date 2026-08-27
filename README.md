@@ -2,7 +2,7 @@
 
 # The Rendered Universe
 
-**Forty-six runnable experiments on one hypothesis: the physical universe is
+**Forty-seven runnable experiments on one hypothesis: the physical universe is
 not a simulation — it is the *render output* of one.**
 
 Particles are pixels. You can observe them and infer the rules of the rendering,
@@ -1018,7 +1018,7 @@ lifetime at ~6,900 ticks against part 24's 492: the schedule was compressed
 partners' 0.4 inward drift — part 24's overtaking mechanism *was* the
 compression. Run at the physical rate, the hole loses a fifth of its length
 in 900 ticks and the radiation entropy only rises. The prescribed constant
-is retired; the physical-rate Page curve of this hole is out of reach.
+is retired; the physical-rate Page curve of this hole is measured on a scaled hole in stop 41.
 
 <div align="center">
 <img src="films/budget.png" width="820" alt="The hole's energy budget, derived">
@@ -1045,7 +1045,7 @@ tracks to 0.9 nats): in one dimension every cut costs the same μ, so nothing
 plays the role of a growing horizon area. That says what the hole is — an
 analog horizon with volume-law capacity (166 nats against ~100 radiated) in
 an integrable medium, whose radiation entropy is the quasiparticle curve,
-with the release at the end. A Page curve with a Page time needs area-law
+with the release from the turnover on — two- to four-tenths of the lifetime at the physical rate (stop 41). A Page curve with a Page time of a black hole's kind needs area-law
 capacity, which the derived gravity of parts 22/28/37 supplies for a horizon
 in the derived geometry, and scrambling — supplied by construction in the
 next stop's register, and for a hole built from the ledger the
@@ -1320,6 +1320,40 @@ Right: a(π/2)/C_T for this lattice and the reference theories.*</sub>
 
 ---
 
+### 41 · The analog horizon at its own rate
+
+Part 38 derived the hole's line density (35× the prescribed one) but could
+only watch the entropy rise: at the physical rate the radiation outruns the
+1,200-site chain. Part 47 scales the hole down (16, 24 and 40 sites on
+chains of 1,300–3,000) and runs it at the derived rate until gone.
+Registered before the run: a turnover where the emitted line meets the
+capacity line x_h ln 2, near six-tenths of the lifetime. **The run
+falsified it, and the failure is the finding**: the interior is never
+loaded to ln 2 — at the turnover it holds **0.13–0.17 nats per site, four
+to six times less** — so the registered crossing misses by 1.7–2.4× and
+the turnover sits at **0.20–0.42 of the lifetime** (peak 3.78 nats for
+the 40-site hole). From there the release runs, last in, first out, as the
+horizon descends through the stored region (part 40's transport rule in
+the chain that motivated it). Below a horizon width the flux collapses:
+every hole stalls at x_h ≈ 4–5 and crawls 400–920 ticks as **an analog
+remnant**. A Page curve with a Page time at the hole's own rate, by
+transport, not scrambling — a distinction part 24's compressed schedule
+had hidden in the last quarter. Only the 40-site hole is a clean black
+body (1.05×); 24 runs 1.5× and 16 runs 0.4×.
+
+<div align="center">
+<img src="films/rate.png" width="820" alt="The analog horizon at its own rate">
+
+<sub>*Left: radiation entropy of the 16-, 24- and 40-site holes against
+time in units of the lifetime, with the emitted line, the registered bound
+(wrong) and the loaded capacity the descent follows. Right: the
+stored-entropy profile, with the horizon coming down through it.*</sub>
+</div>
+
+— [`rate.py`](rate.py)
+
+---
+
 ## Every experiment
 
 | Part | Script | The question it asks | Headline result | ~time |
@@ -1378,6 +1412,7 @@ Right: a(π/2)/C_T for this lattice and the reference theories.*</sub>
 | 44 | `nogate.py` | Is the Hawking-pair gate needed? | No: with the horizon qubit simply leaving, the fractal rule gives the triangle one emission late; from a cluster vacuum the static rule radiates one bit forever (part 23's horizon), transport the exact triangle; recovery, pairwise blindness and \|cut − S\| = 0 unchanged | 2m |
 | 45 | `share.py` | Is Ryu–Takayanagi a pairwise minimal cut in 2+1 dimensions? | No — proportional only: S = 1.65 × cut on the chain, 1.6–1.8 × in 2+1d, drifting with size and shape; the 2+1d vacuum's derived geometry is hyperbolic (4.3 ln r); the pairwise share of entropy is 0.6 in a vacuum, 0.005 hot, 1 for Bell pairs, 0 scrambled | 5s |
 | 46 | `corner.py` | Does the 2+1d vacuum reproduce RT's universal content — the corner term? | a(π/2) = 0.02326 per Dirac fermion vs 0.02329 (reference); a/C_T = 1.224 vs 1.222 (Einstein), 1.226 (Dirac), 1.234 (pairwise model): reproduced at the percent level, and blind to holography-vs-free at this angle by near-universality | 10m |
+| 47 | `rate.py` | What does the evaporating hole do at its derived rate? | The registered prediction (turnover at the x_h ln 2 crossing) failed: at the turnover the interior holds only 0.13–0.17 nats/site (4–6× below ln 2), the turnover sits at 0.20–0.42 of the lifetime, the release runs from there (LIFO transport), and below a horizon width every hole stalls as a remnant for 400–920 ticks | 2h |
 
 ## Quickstart
 
@@ -1418,6 +1453,7 @@ python3 causal.py     # which geometry survives scrambling: the echo reads the w
 python3 nogate.py     # the Hawking-pair gate removed: the rule itself is the pair creation
 python3 share.py      # RT as a pairwise cut (proportional only), and the pairwise share of entanglement
 python3 corner.py     # the corner term: RT's universal content in 2+1 dimensions, measured on the lattice
+python3 rate.py       # the analog horizon at its derived rate: a Page curve with a Page time, by transport
 ```
 
 Parts 19–20 run offline from the committed reductions
@@ -1429,7 +1465,7 @@ the raw Planck/WMAP archives (~7 GB, URLs and SHA-256 recorded inside), run
 ## The paper
 
 **[The Rendered Universe (PDF)](writeup/the-rendered-universe.pdf)** — the full
-research report: abstract, claim taxonomy, thirty-seven figures, an
+research report: abstract, claim taxonomy, thirty-eight figures, an
 objections-and-replies section, and a reproducibility appendix. The HTML source
 is [`writeup/paper.html`](writeup/paper.html).
 
